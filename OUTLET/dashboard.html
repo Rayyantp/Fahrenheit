@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Outlet Dashboard | FAHRENHEIT</title>
+
+    <link rel="stylesheet" href="css/outlet.css">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                FAHRENHEIT
+                <span>OUTLET PORTAL</span>
+            </div>
+
+            <div class="sidebar-menu">
+
+                <p class="menu-heading">MAIN MENU</p>
+
+                <a href="dashboard.html" class="menu-link active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="order.html" class="menu-link">
+                    <span>🛒</span> Place Order
+                </a>
+
+                <a href="catalogue.html" class="menu-link">
+                     <span>🎂</span> Cake Catalogue
+                </a>
+
+                <a href="my-orders.html" class="menu-link">
+                     <span>📦</span> My Orders
+                </a>
+
+                <a href="custom-request.html" class="menu-link">
+                     <span>🎨</span> Custom Cake Request
+                </a>
+
+                <p class="menu-heading">ACCOUNTS</p>
+
+                <a href="daily-bills.html" class="menu-link">
+                    <span>🧾</span> Daily Bills
+                </a>
+
+                <a href="payments.html" class="menu-link">
+                    <span>💳</span> Payments
+                </a>
+
+                <a href="account-ledger.html" class="menu-link">
+                    <span>📊</span> Account Ledger
+                </a>
+
+                <p class="menu-heading">OTHER</p>
+
+                <a href="delivery-tracking.html" class="menu-link">
+                    <span>🚚</span> Delivery Tracking
+                </a>
+
+                <a href="settings.html" class="menu-link">
+                    <span>⚙</span> Settings
+                </a>
+
+            </div>
+
+            <div class="sidebar-bottom">
+                <a href="login.html" class="logout-link">
+                    ↪ Logout
+                </a>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-main">
+            <!-- ANIMATED CAKE BACKGROUND -->
+          <div class="cake-motion-bg">
+            <div class="cake-slide slide-one"></div>
+            <div class="cake-slide slide-two"></div>
+            <div class="cake-slide slide-three"></div>
+            <div class="cake-slide slide-four"></div>
+           </div>
+
+            <!-- TOP BAR -->
+            <header class="dashboard-topbar">
+
+                <div>
+                    <h2>Outlet Dashboard</h2>
+                    <p>Welcome back to FAHRENHEIT Outlet Portal</p>
+                </div>
+
+                <div class="profile-area">
+                    <div class="profile-avatar">O</div>
+
+                    <div>
+                        <strong>Outlet Manager</strong>
+                        <small>Outlet Account</small>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- PAGE CONTENT -->
+            <section class="dashboard-content">
+
+                <div class="welcome-banner">
+                    <div>
+                        <h2>Welcome to FAHRENHEIT!</h2>
+                        <p>
+                            Manage your cake orders, payments and deliveries
+                            from one place.
+                        </p>
+                    </div>
+
+                    <a href="order.html" class="primary-action">
+                        + Create New Order
+                    </a>
+                </div>
+
+
+                <!-- STATISTICS -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue-icon">▦</div>
+                        <p>Total Orders</p>
+                        <h2>128</h2>
+                        <small>All recorded orders</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green-icon">₹</div>
+                        <p>Today's Bill</p>
+                        <h2>₹8,450</h2>
+                        <small>Today's billing amount</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange-icon">₹</div>
+                        <p>Outstanding Balance</p>
+                        <h2>₹24,800</h2>
+                        <small>Amount pending payment</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple-icon">🚚</div>
+                        <p>Pending Deliveries</p>
+                        <h2>06</h2>
+                        <small>Orders awaiting delivery</small>
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK ACTIONS -->
+                <div class="quick-grid">
+
+    <a href="order.html" class="quick-card">
+        <span>🛒</span>
+        <strong>Place Cake Order</strong>
+        <small>Order cakes from the catalogue</small>
+    </a>
+
+    <a href="custom-request.html" class="quick-card">
+        <span>🎨</span>
+        <strong>Custom Cake Request</strong>
+        <small>Request a customized cake</small>
+    </a>
+
+    <a href="daily-bills.html" class="quick-card">
+        <span>🧾</span>
+        <strong>View Bills</strong>
+        <small>Check your daily invoices</small>
+    </a>
+
+    <a href="payments.html" class="quick-card">
+        <span>💳</span>
+        <strong>Make Payment</strong>
+        <small>View payment information</small>
+    </a>
+
+</div>
+                <!-- RECENT ORDERS -->
+                <div class="section-heading recent-heading">
+                    <div>
+                        <h2>Recent Orders</h2>
+                        <p>Overview of your latest orders</p>
+                    </div>
+
+                    <a href="#">View All</a>
+                </div>
+
+                <div class="table-container">
+
+                    <table class="orders-table">
+
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Order Date</th>
+                                <th>Items</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>#FH1001</td>
+                                <td>02 Dec 2026</td>
+                                <td>Chocolate Cake</td>
+                                <td>₹2,500</td>
+                                <td>
+                                    <span class="status confirmed">
+                                        Confirmed
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>#FH1002</td>
+                                <td>02 Dec 2026</td>
+                                <td>Black Forest Cake</td>
+                                <td>₹1,800</td>
+                                <td>
+                                    <span class="status production">
+                                        In Production
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>#FH1003</td>
+                                <td>01 Dec 2026</td>
+                                <td>Vanilla Cake</td>
+                                <td>₹1,200</td>
+                                <td>
+                                    <span class="status delivered">
+                                        Delivered
+                                    </span>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <footer class="dashboard-footer">
+                    © 2026 FAHRENHEIT. All Rights Reserved.
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

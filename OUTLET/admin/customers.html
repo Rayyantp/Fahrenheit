@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Management | FAHRENHEIT</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="admin-dashboard-body">
+
+<div class="admin-layout">
+
+    <aside class="admin-sidebar">
+        <div class="admin-logo">
+            <div class="admin-logo-icon">F</div>
+            <div><h2>FAHRENHEIT</h2><span>MAIN SHOP ADMIN</span></div>
+        </div>
+
+        <div class="sidebar-section-title">MAIN MENU</div>
+        <nav class="admin-navigation">
+            <a href="admin-dashboard.html" class="admin-nav-link"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a>
+            <a href="outlets.html" class="admin-nav-link"><i class="fa-solid fa-store"></i><span>Outlet Management</span></a>
+            <a href="website-orders.html" class="admin-nav-link"><i class="fa-solid fa-cart-shopping"></i><span>Website Orders</span></a>
+            <a href="customers.html" class="admin-nav-link active"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+            <a href="production.html" class="admin-nav-link"><i class="fa-solid fa-cake-candles"></i><span>Production</span></a>
+            <a href="distribution.html" class="admin-nav-link"><i class="fa-solid fa-truck-fast"></i><span>Distribution</span></a>
+            <a href="catalogue.html" class="admin-nav-link"><i class="fa-solid fa-book-open"></i><span>Cake Catalogue</span></a>
+            <a href="inventory.html" class="admin-nav-link"><i class="fa-solid fa-boxes-stacked"></i><span>Inventory</span></a>
+            <a href="custom-requests.html" class="admin-nav-link"><i class="fa-solid fa-palette"></i><span>Custom Cake Requests</span></a>
+            <div class="sidebar-section-title">BUSINESS MANAGEMENT</div>
+            <a href="staff.html" class="admin-nav-link"><i class="fa-solid fa-user-tie"></i><span>Staff Management</span></a>
+            <a href="finance.html" class="admin-nav-link"><i class="fa-solid fa-wallet"></i><span>Finance & Reports</span></a>
+            <a href="website-control.html" class="admin-nav-link"><i class="fa-solid fa-globe"></i><span>Website Control</span></a>
+            <a href="notifications.html" class="admin-nav-link"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+            <a href="settings.html" class="admin-nav-link"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-profile">
+                <div class="profile-avatar">A</div>
+                <div><strong>Main Administrator</strong><span>Central Management</span></div>
+            </div>
+            <button class="admin-logout" id="adminLogout">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <div>
+                <h1>Customer Management</h1>
+                <p>Manage direct website customers and their purchase history</p>
+            </div>
+            <div class="topbar-actions">
+                <button class="notification-button" aria-label="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+                <div class="topbar-admin">
+                    <div class="profile-avatar">A</div>
+                    <div><strong>Administrator</strong><span>Main Shop</span></div>
+                </div>
+            </div>
+        </header>
+
+        <section class="admin-content">
+
+            <div class="customers-banner">
+                <div>
+                    <span>CUSTOMER RELATIONSHIP MANAGEMENT</span>
+                    <h2>FAHRENHEIT Customers</h2>
+                    <p>Understand customer activity and manage direct customer relationships.</p>
+                </div>
+                <i class="fa-solid fa-users"></i>
+            </div>
+
+            <div class="section-heading">
+                <div><h2>Customer Overview</h2><p>Sample customer statistics</p></div>
+                <span class="demo-label">DEMO DATA</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon red"><i class="fa-solid fa-users"></i></div>
+                    <div class="stat-info"><span>Total Customers</span><h3 id="totalCustomers">156</h3><small>Registered customers</small></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon gold"><i class="fa-solid fa-user-plus"></i></div>
+                    <div class="stat-info"><span>New Customers</span><h3>24</h3><small>This month</small></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple"><i class="fa-solid fa-cart-shopping"></i></div>
+                    <div class="stat-info"><span>Repeat Customers</span><h3>68</h3><small>More than one order</small></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                    <div class="stat-info"><span>Customer Sales</span><h3>₹52,800</h3><small>Sample total</small></div>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div><h2>Customer Directory</h2><p>View and manage registered website customers</p></div>
+                <button class="primary-admin-button" id="addCustomerBtn">
+                    <i class="fa-solid fa-plus"></i> Add Customer
+                </button>
+            </div>
+
+            <div class="customers-toolbar">
+                <input type="search" id="customerSearch" placeholder="Search customer name, phone or email...">
+                <select id="customerFilter">
+                    <option value="all">All Customers</option>
+                    <option value="repeat">Repeat Customers</option>
+                    <option value="new">New Customers</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Customer ID</th>
+                            <th>Customer Name</th>
+                            <th>Phone Number</th>
+                            <th>Email Address</th>
+                            <th>Total Orders</th>
+                            <th>Total Spending</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customerTableBody">
+                        <tr data-type="repeat">
+                            <td>#CUS001</td>
+                            <td><strong>Customer One</strong></td>
+                            <td>98765 43210</td>
+                            <td>customer1@example.com</td>
+                            <td>8</td>
+                            <td>₹6,500</td>
+                            <td><button class="customer-view-btn">View</button></td>
+                        </tr>
+                        <tr data-type="new">
+                            <td>#CUS002</td>
+                            <td><strong>Customer Two</strong></td>
+                            <td>98765 12345</td>
+                            <td>customer2@example.com</td>
+                            <td>1</td>
+                            <td>₹850</td>
+                            <td><button class="customer-view-btn">View</button></td>
+                        </tr>
+                        <tr data-type="repeat">
+                            <td>#CUS003</td>
+                            <td><strong>Customer Three</strong></td>
+                            <td>98765 98765</td>
+                            <td>customer3@example.com</td>
+                            <td>5</td>
+                            <td>₹4,200</td>
+                            <td><button class="customer-view-btn">View</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="admin-footer">© 2026 FAHRENHEIT Main Shop Management System</div>
+        </section>
+    </main>
+</div>
+
+<!-- ADD CUSTOMER MODAL -->
+<div class="admin-modal" id="customerModal">
+    <div class="admin-modal-box">
+        <div class="modal-heading">
+            <div><h2>Add Customer</h2><p>Enter customer contact information</p></div>
+            <button class="modal-close" id="closeCustomerModal" aria-label="Close">&times;</button>
+        </div>
+
+        <form id="customerForm">
+            <label>Customer Name</label>
+            <input type="text" id="customerName" placeholder="Enter full name" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="customerPhone" placeholder="Enter phone number"
+                pattern="[0-9+\-\s]{7,15}" required>
+
+            <label>Email Address</label>
+            <input type="email" id="customerEmail" placeholder="Enter email address" required>
+
+            <label>Address</label>
+            <textarea id="customerAddress" placeholder="Enter customer address" rows="3"></textarea>
+
+            <button type="submit" class="primary-admin-button modal-submit">Save Customer</button>
+        </form>
+
+        <p class="modal-note">Demo only: customer records are not permanently saved yet.</p>
+    </div>
+</div>
+
+<!-- CUSTOMER DETAILS MODAL -->
+<div class="admin-modal" id="customerDetailsModal">
+    <div class="admin-modal-box">
+        <div class="modal-heading">
+            <div><h2>Customer Details</h2><p>Customer directory information</p></div>
+            <button class="modal-close" id="closeCustomerDetails" aria-label="Close">&times;</button>
+        </div>
+        <div id="customerDetailsContent" class="customer-details-content"></div>
+    </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

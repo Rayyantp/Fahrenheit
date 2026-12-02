@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance & Reports | FAHRENHEIT</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="admin-dashboard-body">
+
+<div class="admin-layout">
+
+    <aside class="admin-sidebar">
+        <div class="sidebar-brand">
+            <div class="sidebar-logo">F</div>
+            <div>
+                <h2>FAHRENHEIT</h2>
+                <span>MAIN SHOP ADMIN</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <p class="nav-heading">MAIN MENU</p>
+            <a href="admin-dashboard.html"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+            <a href="outlets.html"><i class="fa-solid fa-store"></i> Outlet Management</a>
+            <a href="website-orders.html"><i class="fa-solid fa-globe"></i> Website Orders</a>
+            <a href="customers.html"><i class="fa-solid fa-users"></i> Customers</a>
+
+            <p class="nav-heading">OPERATIONS</p>
+            <a href="production.html"><i class="fa-solid fa-cake-candles"></i> Production</a>
+            <a href="distribution.html"><i class="fa-solid fa-truck"></i> Distribution</a>
+            <a href="catalogue.html"><i class="fa-solid fa-book-open"></i> Cake Catalogue</a>
+            <a href="inventory.html"><i class="fa-solid fa-boxes-stacked"></i> Inventory</a>
+            <a href="custom-requests.html"><i class="fa-solid fa-bell"></i> Cake Requests</a>
+            <a href="staff.html"><i class="fa-solid fa-user-tie"></i> Staff Management</a>
+
+            <p class="nav-heading">BUSINESS CONTROL</p>
+            <a href="finance.html" class="active"><i class="fa-solid fa-wallet"></i> Finance & Reports</a>
+            <a href="website-control.html"><i class="fa-solid fa-sliders"></i> Website Control</a>
+            <a href="notifications.html"><i class="fa-solid fa-bullhorn"></i> Notifications</a>
+            <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-profile">
+                <div class="profile-avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Main Shop</small>
+                </div>
+            </div>
+            <button class="sidebar-logout" id="adminLogout">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <div>
+                <h1>Finance & Reports</h1>
+                <p>Monitor business revenue, expenses and financial performance.</p>
+            </div>
+            <div class="topbar-right">
+                <span class="admin-date" id="financeToday"></span>
+                <div class="topbar-avatar">A</div>
+            </div>
+        </header>
+
+        <section class="finance-page">
+
+            <div class="finance-heading">
+                <div>
+                    <h2>Financial Overview</h2>
+                    <p>Combined financial activity across FAHRENHEIT.</p>
+                </div>
+                <div class="finance-filter">
+                    <label for="financePeriod">Report period</label>
+                    <select id="financePeriod">
+                        <option value="all">All records</option>
+                        <option value="today">Today</option>
+                        <option value="week">Last 7 days</option>
+                        <option value="month" selected>Last 30 days</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="finance-summary-grid">
+                <div class="finance-card">
+                    <div class="finance-card-top">
+                        <span>Total Revenue</span>
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+                    </div>
+                    <h2 id="financeRevenue">₹0</h2>
+                    <small>All recorded sales</small>
+                </div>
+
+                <div class="finance-card">
+                    <div class="finance-card-top">
+                        <span>Total Expenses</span>
+                        <i class="fa-solid fa-money-bill-transfer"></i>
+                    </div>
+                    <h2 id="financeExpenses">₹0</h2>
+                    <small>Recorded business expenses</small>
+                </div>
+
+                <div class="finance-card">
+                    <div class="finance-card-top">
+                        <span>Estimated Net Profit</span>
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h2 id="financeProfit">₹0</h2>
+                    <small>Revenue minus recorded expenses</small>
+                </div>
+
+                <div class="finance-card">
+                    <div class="finance-card-top">
+                        <span>Transactions</span>
+                        <i class="fa-solid fa-receipt"></i>
+                    </div>
+                    <h2 id="financeTransactions">0</h2>
+                    <small>Recorded sales transactions</small>
+                </div>
+            </div>
+
+            <div class="finance-section-title">
+                <h2>Revenue by Sales Channel</h2>
+                <span>Based on selected period</span>
+            </div>
+
+            <div class="finance-channel-grid">
+                <div class="finance-channel-card">
+                    <div class="channel-icon"><i class="fa-solid fa-store"></i></div>
+                    <div>
+                        <span>Outlet Sales</span>
+                        <h3 id="outletRevenue">₹0</h3>
+                    </div>
+                </div>
+
+                <div class="finance-channel-card">
+                    <div class="channel-icon"><i class="fa-solid fa-globe"></i></div>
+                    <div>
+                        <span>Website Sales</span>
+                        <h3 id="websiteRevenue">₹0</h3>
+                    </div>
+                </div>
+
+                <div class="finance-channel-card">
+                    <div class="channel-icon"><i class="fa-solid fa-cash-register"></i></div>
+                    <div>
+                        <span>Direct Shop Sales</span>
+                        <h3 id="directRevenue">₹0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="finance-content-grid">
+
+                <section class="finance-panel">
+                    <div class="finance-panel-heading">
+                        <div>
+                            <h2>Revenue Distribution</h2>
+                            <p>Sales contribution by channel</p>
+                        </div>
+                    </div>
+
+                    <div class="revenue-bars">
+                        <div class="revenue-bar-item">
+                            <div class="revenue-bar-label">
+                                <span>Outlet Sales</span>
+                                <strong id="outletPercent">0%</strong>
+                            </div>
+                            <div class="revenue-track">
+                                <div class="revenue-fill" id="outletBar"></div>
+                            </div>
+                        </div>
+
+                        <div class="revenue-bar-item">
+                            <div class="revenue-bar-label">
+                                <span>Website Sales</span>
+                                <strong id="websitePercent">0%</strong>
+                            </div>
+                            <div class="revenue-track">
+                                <div class="revenue-fill website-fill" id="websiteBar"></div>
+                            </div>
+                        </div>
+
+                        <div class="revenue-bar-item">
+                            <div class="revenue-bar-label">
+                                <span>Direct Shop Sales</span>
+                                <strong id="directPercent">0%</strong>
+                            </div>
+                            <div class="revenue-track">
+                                <div class="revenue-fill direct-fill" id="directBar"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="finance-profit-note">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>Profit is an estimate using only the expenses recorded here.</span>
+                    </div>
+                </section>
+
+                <section class="finance-panel">
+                    <div class="finance-panel-heading">
+                        <div>
+                            <h2>Expense Management</h2>
+                            <p>Track the main shop's operating costs.</p>
+                        </div>
+                        <button class="finance-add-button" id="openExpenseModal">
+                            <i class="fa-solid fa-plus"></i> Add Expense
+                        </button>
+                    </div>
+
+                    <div class="expense-mini-stats">
+                        <div>
+                            <span>Recorded expenses</span>
+                            <strong id="expenseCount">0</strong>
+                        </div>
+                        <div>
+                            <span>Expense categories</span>
+                            <strong id="expenseCategories">0</strong>
+                        </div>
+                    </div>
+
+                    <p class="expense-help">
+                        Examples: ingredients, staff salaries, electricity, rent,
+                        packaging and transportation.
+                    </p>
+                </section>
+
+            </div>
+
+            <section class="finance-panel finance-transactions-panel">
+                <div class="finance-panel-heading">
+                    <div>
+                        <h2>Sales Transactions</h2>
+                        <p>Recorded sales from all business channels.</p>
+                    </div>
+                    <div class="finance-table-filters">
+                        <input type="search" id="financeSearch" placeholder="Search order or customer...">
+                        <select id="financeSourceFilter">
+                            <option value="all">All sources</option>
+                            <option value="Outlet">Outlet</option>
+                            <option value="Website">Website</option>
+                            <option value="Direct">Direct Shop</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="finance-table-wrap">
+                    <table class="finance-table">
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Customer / Outlet</th>
+                                <th>Source</th>
+                                <th>Payment Method</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="financeTransactionBody">
+                            <tr>
+                                <td colspan="7">Loading transactions...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="finance-table-note">Sample transaction records for interface demonstration.</p>
+            </section>
+
+            <section class="finance-panel finance-expense-panel">
+                <div class="finance-panel-heading">
+                    <div>
+                        <h2>Recent Expenses</h2>
+                        <p>Business costs entered by the administrator.</p>
+                    </div>
+                    <select id="expenseCategoryFilter">
+                        <option value="all">All categories</option>
+                        <option value="Ingredients">Ingredients</option>
+                        <option value="Salary">Salary</option>
+                        <option value="Electricity">Electricity</option>
+                        <option value="Rent">Rent</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Packaging">Packaging</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="finance-table-wrap">
+                    <table class="finance-table">
+                        <thead>
+                            <tr>
+                                <th>Expense ID</th>
+                                <th>Category</th>
+                                <th>Description</th>
+                                <th>Payment Method</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="financeExpenseBody">
+                            <tr><td colspan="6">Loading expenses...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </section>
+    </main>
+</div>
+
+<!-- Add Expense Modal -->
+<div class="finance-modal" id="expenseModal">
+    <div class="finance-modal-box">
+        <div class="finance-modal-heading">
+            <div>
+                <h2>Add Business Expense</h2>
+                <p>Record a new expense for the main shop.</p>
+            </div>
+            <button type="button" id="closeExpenseModal" class="finance-modal-close">&times;</button>
+        </div>
+
+        <form id="expenseForm">
+            <div class="finance-form-group">
+                <label for="expenseCategory">Expense Category</label>
+                <select id="expenseCategory" required>
+                    <option value="">Select category</option>
+                    <option>Ingredients</option>
+                    <option>Salary</option>
+                    <option>Electricity</option>
+                    <option>Rent</option>
+                    <option>Transport</option>
+                    <option>Packaging</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="finance-form-group">
+                <label for="expenseDescription">Description</label>
+                <input type="text" id="expenseDescription"
+                    placeholder="Example: Monthly flour purchase" required>
+            </div>
+
+            <div class="finance-form-row">
+                <div class="finance-form-group">
+                    <label for="expenseAmount">Amount (₹)</label>
+                    <input type="number" id="expenseAmount" min="1" step="0.01"
+                        placeholder="Enter amount" required>
+                </div>
+                <div class="finance-form-group">
+                    <label for="expenseDate">Expense Date</label>
+                    <input type="date" id="expenseDate" required>
+                </div>
+            </div>
+
+            <div class="finance-form-group">
+                <label for="expensePayment">Payment Method</label>
+                <select id="expensePayment" required>
+                    <option value="">Select payment method</option>
+                    <option>Cash</option>
+                    <option>UPI</option>
+                    <option>Bank Transfer</option>
+                    <option>Card</option>
+                </select>
+            </div>
+
+            <div class="finance-modal-actions">
+                <button type="button" id="cancelExpense" class="finance-cancel-button">Cancel</button>
+                <button type="submit" class="finance-save-button">Save Expense</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

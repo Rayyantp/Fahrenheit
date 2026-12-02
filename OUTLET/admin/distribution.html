@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distribution Management | FAHRENHEIT</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="admin-dashboard-body">
+
+<div class="admin-layout">
+
+    <aside class="admin-sidebar">
+        <div class="admin-logo">
+            <div class="admin-logo-icon">F</div>
+            <div><h2>FAHRENHEIT</h2><span>MAIN SHOP ADMIN</span></div>
+        </div>
+
+        <div class="sidebar-section-title">MAIN MENU</div>
+        <nav class="admin-navigation">
+            <a href="admin-dashboard.html" class="admin-nav-link"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a>
+            <a href="outlets.html" class="admin-nav-link"><i class="fa-solid fa-store"></i><span>Outlet Management</span></a>
+            <a href="website-orders.html" class="admin-nav-link"><i class="fa-solid fa-cart-shopping"></i><span>Website Orders</span></a>
+            <a href="customers.html" class="admin-nav-link"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+            <a href="production.html" class="admin-nav-link"><i class="fa-solid fa-cake-candles"></i><span>Production</span></a>
+            <a href="distribution.html" class="admin-nav-link active"><i class="fa-solid fa-truck-fast"></i><span>Distribution</span></a>
+            <a href="catalogue.html" class="admin-nav-link"><i class="fa-solid fa-book-open"></i><span>Cake Catalogue</span></a>
+            <a href="inventory.html" class="admin-nav-link"><i class="fa-solid fa-boxes-stacked"></i><span>Inventory</span></a>
+            <a href="custom-requests.html" class="admin-nav-link"><i class="fa-solid fa-palette"></i><span>Custom Cake Requests</span></a>
+            <div class="sidebar-section-title">BUSINESS MANAGEMENT</div>
+            <a href="staff.html" class="admin-nav-link"><i class="fa-solid fa-user-tie"></i><span>Staff Management</span></a>
+            <a href="finance.html" class="admin-nav-link"><i class="fa-solid fa-wallet"></i><span>Finance & Reports</span></a>
+            <a href="website-control.html" class="admin-nav-link"><i class="fa-solid fa-globe"></i><span>Website Control</span></a>
+            <a href="notifications.html" class="admin-nav-link"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+            <a href="settings.html" class="admin-nav-link"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-profile">
+                <div class="profile-avatar">A</div>
+                <div><strong>Main Administrator</strong><span>Central Management</span></div>
+            </div>
+            <button class="admin-logout" id="adminLogout">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <div>
+                <h1>Distribution Management</h1>
+                <p>Manage cake dispatches from the main shop to all outlets</p>
+            </div>
+            <div class="topbar-actions">
+                <button class="notification-button" aria-label="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+                <div class="topbar-admin">
+                    <div class="profile-avatar">A</div>
+                    <div><strong>Administrator</strong><span>Main Shop</span></div>
+                </div>
+            </div>
+        </header>
+
+        <section class="admin-content">
+
+            <div class="distribution-banner">
+                <div>
+                    <span>MAIN SHOP LOGISTICS</span>
+                    <h2>Outlet Distribution Centre</h2>
+                    <p>Prepare, dispatch and track cake supplies across the FAHRENHEIT network.</p>
+                </div>
+                <i class="fa-solid fa-truck-fast"></i>
+            </div>
+
+            <div class="section-heading">
+                <div><h2>Distribution Overview</h2><p>Sample dispatch figures</p></div>
+                <span class="demo-label">DEMO DATA</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon red"><i class="fa-solid fa-box"></i></div>
+                    <div class="stat-info"><span>Total Dispatches</span><h3 id="totalDispatches">18</h3><small>Today's dispatches</small></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon gold"><i class="fa-solid fa-truck"></i></div>
+                    <div class="stat-info"><span>On The Way</span><h3 id="transitCount">05</h3><small>In transit</small></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+                    <div class="stat-info"><span>Delivered</span><h3 id="deliveredCount">11</h3><small>Received by outlets</small></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple"><i class="fa-solid fa-clock"></i></div>
+                    <div class="stat-info"><span>Pending</span><h3 id="pendingDispatchCount">02</h3><small>Awaiting dispatch</small></div>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div><h2>Dispatch Management</h2><p>Prepare a new outlet supply</p></div>
+                <button class="primary-admin-button" id="addDispatchBtn">
+                    <i class="fa-solid fa-plus"></i> Create Dispatch
+                </button>
+            </div>
+
+            <div class="distribution-toolbar">
+                <input type="search" id="dispatchSearch" placeholder="Search dispatch or outlet...">
+                <select id="dispatchFilter">
+                    <option value="all">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="transit">In Transit</option>
+                    <option value="delivered">Delivered</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Dispatch ID</th>
+                            <th>Destination</th>
+                            <th>Cake Quantity</th>
+                            <th>Driver / Staff</th>
+                            <th>Dispatch Time</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dispatchTableBody">
+                        <tr data-status="delivered">
+                            <td>#DS001</td><td>Malappuram Outlet</td><td>35</td>
+                            <td>Staff One</td><td>08:30 AM</td>
+                            <td><span class="status-badge delivered">Delivered</span></td>
+                            <td><button class="dispatch-action">Update</button></td>
+                        </tr>
+                        <tr data-status="transit">
+                            <td>#DS002</td><td>Kozhikode Outlet</td><td>28</td>
+                            <td>Staff Two</td><td>09:15 AM</td>
+                            <td><span class="status-badge processing">In Transit</span></td>
+                            <td><button class="dispatch-action">Update</button></td>
+                        </tr>
+                        <tr data-status="pending">
+                            <td>#DS003</td><td>Vengara Outlet</td><td>22</td>
+                            <td>Staff Three</td><td>10:00 AM</td>
+                            <td><span class="status-badge pending">Pending</span></td>
+                            <td><button class="dispatch-action">Update</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="admin-footer">© 2026 FAHRENHEIT Main Shop Management System</div>
+
+        </section>
+    </main>
+</div>
+
+<!-- CREATE DISPATCH MODAL -->
+<div class="admin-modal" id="dispatchModal">
+    <div class="admin-modal-box">
+        <div class="modal-heading">
+            <div><h2>Create New Dispatch</h2><p>Prepare an outlet cake supply</p></div>
+            <button class="modal-close" id="closeDispatchModal" aria-label="Close">&times;</button>
+        </div>
+
+        <form id="dispatchForm">
+            <label>Destination Outlet</label>
+            <select id="dispatchOutlet" required>
+                <option value="">Select outlet</option>
+                <option>Malappuram Outlet</option>
+                <option>Kozhikode Outlet</option>
+                <option>Vengara Outlet</option>
+            </select>
+
+            <label>Cake / Product Details</label>
+            <input type="text" id="dispatchCake" placeholder="Example: Chocolate Cake - 1 KG" required>
+
+            <label>Total Quantity</label>
+            <input type="number" id="dispatchQuantity" min="1" placeholder="Enter quantity" required>
+
+            <label>Assigned Driver / Staff</label>
+            <input type="text" id="dispatchStaff" placeholder="Enter staff name" required>
+
+            <label>Dispatch Date</label>
+            <input type="date" id="dispatchDate" required>
+
+            <label>Dispatch Time</label>
+            <input type="time" id="dispatchTime" required>
+
+            <button type="submit" class="primary-admin-button modal-submit">Create Dispatch</button>
+        </form>
+
+        <p class="modal-note">Demo only: dispatch records are not permanently saved yet.</p>
+    </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

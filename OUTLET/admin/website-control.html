@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Control | FAHRENHEIT</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="admin-dashboard-body">
+
+<div class="admin-layout">
+
+    <aside class="admin-sidebar">
+        <div class="sidebar-brand">
+            <div class="sidebar-logo">F</div>
+            <div>
+                <h2>FAHRENHEIT</h2>
+                <span>MAIN SHOP ADMIN</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <p class="nav-heading">MAIN MENU</p>
+            <a href="admin-dashboard.html"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+            <a href="outlets.html"><i class="fa-solid fa-store"></i> Outlet Management</a>
+            <a href="website-orders.html"><i class="fa-solid fa-globe"></i> Website Orders</a>
+            <a href="customers.html"><i class="fa-solid fa-users"></i> Customers</a>
+
+            <p class="nav-heading">OPERATIONS</p>
+            <a href="production.html"><i class="fa-solid fa-cake-candles"></i> Production</a>
+            <a href="distribution.html"><i class="fa-solid fa-truck"></i> Distribution</a>
+            <a href="catalogue.html"><i class="fa-solid fa-book-open"></i> Cake Catalogue</a>
+            <a href="inventory.html"><i class="fa-solid fa-boxes-stacked"></i> Inventory</a>
+            <a href="custom-requests.html"><i class="fa-solid fa-bell"></i> Cake Requests</a>
+            <a href="staff.html"><i class="fa-solid fa-user-tie"></i> Staff Management</a>
+
+            <p class="nav-heading">BUSINESS CONTROL</p>
+            <a href="finance.html"><i class="fa-solid fa-wallet"></i> Finance & Reports</a>
+            <a href="website-control.html" class="active"><i class="fa-solid fa-sliders"></i> Website Control</a>
+            <a href="notifications.html"><i class="fa-solid fa-bullhorn"></i> Notifications</a>
+            <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-profile">
+                <div class="profile-avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Main Shop</small>
+                </div>
+            </div>
+            <button class="sidebar-logout" id="adminLogout">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <div>
+                <h1>Website Control</h1>
+                <p>Manage the customer-facing FAHRENHEIT website.</p>
+            </div>
+            <div class="topbar-right">
+                <span class="admin-date" id="websiteControlDate"></span>
+                <div class="topbar-avatar">A</div>
+            </div>
+        </header>
+
+        <section class="website-control-page">
+
+            <!-- Website status -->
+            <section class="website-status-card">
+                <div class="website-status-info">
+                    <div class="website-status-icon">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+                    <div>
+                        <span class="website-small-label">CUSTOMER WEBSITE</span>
+                        <h2>Website Availability</h2>
+                        <p id="websiteStatusText">Your website is currently online.</p>
+                    </div>
+                </div>
+
+                <div class="website-status-action">
+                    <span id="websiteStatusBadge" class="website-online-badge">ONLINE</span>
+                    <label class="website-switch">
+                        <input type="checkbox" id="websiteStatusToggle" checked>
+                        <span class="website-slider"></span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Homepage banner -->
+            <section class="website-control-panel">
+                <div class="website-panel-heading">
+                    <div>
+                        <h2>Homepage Banner</h2>
+                        <p>Manage the main promotional banner on your customer website.</p>
+                    </div>
+                    <span class="website-section-tag">HOMEPAGE</span>
+                </div>
+
+                <div class="website-banner-layout">
+                    <div class="website-banner-preview" id="websiteBannerPreview">
+                        <div class="website-banner-overlay">
+                            <span>FAHRENHEIT</span>
+                            <h2>Every Celebration<br>Deserves a Cake</h2>
+                            <p>Freshly made moments, delivered with love.</p>
+                        </div>
+                    </div>
+
+                    <form id="websiteBannerForm" class="website-settings-form">
+                        <div class="website-control-field">
+                            <label for="bannerHeading">Banner Heading</label>
+                            <input type="text" id="bannerHeading"
+                                value="Every Celebration Deserves a Cake" required>
+                        </div>
+
+                        <div class="website-control-field">
+                            <label for="bannerDescription">Banner Description</label>
+                            <textarea id="bannerDescription" rows="3"
+                                required>Freshly made moments, delivered with love.</textarea>
+                        </div>
+
+                        <div class="website-control-field">
+                            <label for="bannerImage">Upload Banner Image</label>
+                            <input type="file" id="bannerImage" accept="image/*">
+                            <small>Choose a wide image for the homepage banner.</small>
+                        </div>
+
+                        <button type="submit" class="website-save-button">
+                            <i class="fa-solid fa-floppy-disk"></i> Save Banner
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Featured cakes -->
+
+<!-- ADD NEW WEBSITE PRODUCTS -->
+<section class="website-control-panel">
+    <div class="website-panel-heading">
+        <div>
+            <h2>Add New Products</h2>
+            <p>Add cakes to the customer website and manage their visibility.</p>
+        </div>
+        <span class="website-section-tag">NEW PRODUCTS</span>
+    </div>
+
+    <form id="websiteProductForm">
+        <div class="website-product-form-grid">
+
+            <div class="website-control-field">
+                <label for="newProductName">Product Name</label>
+                <input type="text" id="newProductName"
+                    placeholder="Example: White Forest Cake" required>
+            </div>
+
+            <div class="website-control-field">
+                <label for="newProductCategory">Category</label>
+                <select id="newProductCategory" required>
+                    <option value="">Select category</option>
+                    <option>Birthday Cakes</option>
+                    <option>Wedding Cakes</option>
+                    <option>Chocolate Cakes</option>
+                    <option>Special Cakes</option>
+                    <option>Pastries</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="website-control-field">
+                <label for="newProductPrice">Price (₹)</label>
+                <input type="number" id="newProductPrice"
+                    min="1" step="0.01" placeholder="Enter price" required>
+            </div>
+
+            <div class="website-control-field">
+                <label for="newProductAvailability">Availability</label>
+                <select id="newProductAvailability">
+                    <option value="Available">Available</option>
+                    <option value="Unavailable">Unavailable</option>
+                </select>
+            </div>
+
+            <div class="website-control-field website-product-description">
+                <label for="newProductDescription">Product Description</label>
+                <textarea id="newProductDescription" rows="3"
+                    placeholder="Describe the cake..." required></textarea>
+            </div>
+
+            <div class="website-control-field website-product-image-field">
+                <label for="newProductImage">Product Image</label>
+                <input type="file" id="newProductImage" accept="image/*" required>
+                <small>Select a clear image of the cake.</small>
+                <img id="newProductImagePreview" class="website-product-image-preview"
+                    alt="Product preview" hidden>
+            </div>
+        </div>
+
+        <label class="website-product-publish">
+            <input type="checkbox" id="publishNewProduct" checked>
+            <span>
+                <strong>Show on customer website</strong>
+                <small>Make this product visible in the online cake catalogue.</small>
+            </span>
+        </label>
+
+        <button type="submit" class="website-save-button">
+            <i class="fa-solid fa-plus"></i> Add Product
+        </button>
+    </form>
+
+    <div class="website-added-products-heading">
+        <h3>Recently Added Products</h3>
+        <span id="websiteProductCount">0 products</span>
+    </div>
+
+    <div class="website-added-products" id="websiteAddedProducts">
+        <p class="website-empty-products">No new products added yet.</p>
+    </div>
+</section>
+
+            <section class="website-control-panel">
+                <div class="website-panel-heading">
+                    <div>
+                        <h2>Featured Cakes</h2>
+                        <p>Choose which cakes should appear in the homepage featured section.</p>
+                    </div>
+                    <span class="website-section-tag">PRODUCTS</span>
+                </div>
+
+                <div class="featured-cake-list" id="featuredCakeList">
+
+                    <label class="featured-cake-item">
+                        <input type="checkbox" class="featured-cake-checkbox"
+                            value="Chocolate Cake" checked>
+                        <img src="../images/chocolate-cake.jpg.jpeg" alt="Chocolate Cake">
+                        <span>
+                            <strong>Chocolate Cake</strong>
+                            <small>Rich chocolate flavour</small>
+                        </span>
+                        <span class="featured-check"><i class="fa-solid fa-check"></i></span>
+                    </label>
+
+                    <label class="featured-cake-item">
+                        <input type="checkbox" class="featured-cake-checkbox"
+                            value="Black Forest Cake" checked>
+                        <img src="../images/black-forest.jpg.jpeg" alt="Black Forest Cake">
+                        <span>
+                            <strong>Black Forest Cake</strong>
+                            <small>Classic cream and chocolate</small>
+                        </span>
+                        <span class="featured-check"><i class="fa-solid fa-check"></i></span>
+                    </label>
+
+                    <label class="featured-cake-item">
+                        <input type="checkbox" class="featured-cake-checkbox"
+                            value="Vanilla Cake">
+                        <img src="../images/vanilla-cake.jpg.jpeg" alt="Vanilla Cake">
+                        <span>
+                            <strong>Vanilla Cake</strong>
+                            <small>Soft vanilla flavour</small>
+                        </span>
+                        <span class="featured-check"><i class="fa-solid fa-check"></i></span>
+                    </label>
+
+                    <label class="featured-cake-item">
+                        <input type="checkbox" class="featured-cake-checkbox"
+                            value="Red Velvet Cake">
+                        <img src="../images/red-velvet.jpg.jpeg" alt="Red Velvet Cake">
+                        <span>
+                            <strong>Red Velvet Cake</strong>
+                            <small>Signature red velvet</small>
+                        </span>
+                        <span class="featured-check"><i class="fa-solid fa-check"></i></span>
+                    </label>
+
+                </div>
+
+                <div class="website-form-footer">
+                    <p id="featuredCakeCount">2 cakes selected</p>
+                    <button type="button" id="saveFeaturedCakes" class="website-save-button">
+                        <i class="fa-solid fa-check"></i> Save Featured Cakes
+                    </button>
+                </div>
+            </section>
+
+            <!-- Announcement -->
+            <section class="website-control-panel">
+                <div class="website-panel-heading">
+                    <div>
+                        <h2>Website Announcement</h2>
+                        <p>Display a short message at the top of the customer website.</p>
+                    </div>
+                    <span class="website-section-tag">NOTICE BAR</span>
+                </div>
+
+                <form id="websiteAnnouncementForm">
+                    <div class="website-announcement-row">
+                        <div class="website-control-field">
+                            <label for="announcementText">Announcement Message</label>
+                            <input type="text" id="announcementText"
+                                placeholder="Example: Free delivery on selected orders">
+                        </div>
+                        <div class="website-control-field">
+                            <label for="announcementEnabled">Announcement Status</label>
+                            <select id="announcementEnabled">
+                                <option value="enabled">Enabled</option>
+                                <option value="disabled">Disabled</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="website-announcement-preview" id="announcementPreview">
+                        <i class="fa-solid fa-bullhorn"></i>
+                        <span id="announcementPreviewText">Your announcement preview will appear here.</span>
+                    </div>
+
+                    <button type="submit" class="website-save-button">
+                        <i class="fa-solid fa-floppy-disk"></i> Save Announcement
+                    </button>
+                </form>
+            </section>
+
+            <!-- Contact and delivery information -->
+            <section class="website-control-panel">
+                <div class="website-panel-heading">
+                    <div>
+                        <h2>Website Contact & Delivery Information</h2>
+                        <p>Manage the information displayed to customers.</p>
+                    </div>
+                    <span class="website-section-tag">CUSTOMER INFORMATION</span>
+                </div>
+
+                <form id="websiteInformationForm">
+                    <div class="website-info-grid">
+                        <div class="website-control-field">
+                            <label for="websitePhone">Customer Contact Number</label>
+                            <input type="tel" id="websitePhone" placeholder="Enter shop contact number">
+                        </div>
+
+                        <div class="website-control-field">
+                            <label for="websiteEmail">Customer Support Email</label>
+                            <input type="email" id="websiteEmail" placeholder="Enter support email">
+                        </div>
+
+                        <div class="website-control-field">
+                            <label for="websiteDelivery">Delivery Information</label>
+                            <input type="text" id="websiteDelivery"
+                                placeholder="Example: Delivery available in selected areas">
+                        </div>
+
+                        <div class="website-control-field">
+                            <label for="websiteHours">Shop Working Hours</label>
+                            <input type="text" id="websiteHours"
+                                placeholder="Example: 9:00 AM - 9:00 PM">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="website-save-button">
+                        <i class="fa-solid fa-floppy-disk"></i> Save Website Information
+                    </button>
+                </form>
+            </section>
+
+        </section>
+    </main>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

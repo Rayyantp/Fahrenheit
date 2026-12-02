@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Orders | FAHRENHEIT</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="admin-dashboard-body">
+
+<div class="admin-layout">
+
+    <aside class="admin-sidebar">
+        <div class="admin-logo">
+            <div class="admin-logo-icon">F</div>
+            <div><h2>FAHRENHEIT</h2><span>MAIN SHOP ADMIN</span></div>
+        </div>
+
+        <div class="sidebar-section-title">MAIN MENU</div>
+        <nav class="admin-navigation">
+            <a href="admin-dashboard.html" class="admin-nav-link"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a>
+            <a href="outlets.html" class="admin-nav-link"><i class="fa-solid fa-store"></i><span>Outlet Management</span></a>
+            <a href="website-orders.html" class="admin-nav-link active"><i class="fa-solid fa-cart-shopping"></i><span>Website Orders</span></a>
+            <a href="customers.html" class="admin-nav-link"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+            <a href="production.html" class="admin-nav-link"><i class="fa-solid fa-cake-candles"></i><span>Production</span></a>
+            <a href="distribution.html" class="admin-nav-link"><i class="fa-solid fa-truck-fast"></i><span>Distribution</span></a>
+            <a href="catalogue.html" class="admin-nav-link"><i class="fa-solid fa-book-open"></i><span>Cake Catalogue</span></a>
+            <a href="inventory.html" class="admin-nav-link"><i class="fa-solid fa-boxes-stacked"></i><span>Inventory</span></a>
+            <a href="custom-requests.html" class="admin-nav-link"><i class="fa-solid fa-palette"></i><span>Custom Cake Requests</span></a>
+            <div class="sidebar-section-title">BUSINESS MANAGEMENT</div>
+            <a href="staff.html" class="admin-nav-link"><i class="fa-solid fa-user-tie"></i><span>Staff Management</span></a>
+            <a href="finance.html" class="admin-nav-link"><i class="fa-solid fa-wallet"></i><span>Finance & Reports</span></a>
+            <a href="website-control.html" class="admin-nav-link"><i class="fa-solid fa-globe"></i><span>Website Control</span></a>
+            <a href="notifications.html" class="admin-nav-link"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+            <a href="settings.html" class="admin-nav-link"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-profile">
+                <div class="profile-avatar">A</div>
+                <div><strong>Main Administrator</strong><span>Central Management</span></div>
+            </div>
+            <button class="admin-logout" id="adminLogout">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <div>
+                <h1>Website Orders</h1>
+                <p>Manage direct customer orders from the FAHRENHEIT website</p>
+            </div>
+            <div class="topbar-actions">
+                <button class="notification-button" aria-label="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+                <div class="topbar-admin">
+                    <div class="profile-avatar">A</div>
+                    <div><strong>Administrator</strong><span>Main Shop</span></div>
+                </div>
+            </div>
+        </header>
+
+        <section class="admin-content">
+
+            <div class="orders-banner">
+                <div>
+                    <span>DIRECT CUSTOMER SALES</span>
+                    <h2>Website Order Centre</h2>
+                    <p>Monitor online purchases, payments and cake preparation in one place.</p>
+                </div>
+                <i class="fa-solid fa-bag-shopping"></i>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Order Overview</h2>
+                    <p>Sample order statistics</p>
+                </div>
+                <span class="demo-label">DEMO DATA</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon red"><i class="fa-solid fa-cart-shopping"></i></div>
+                    <div class="stat-info"><span>Total Orders</span><h3 id="webTotalOrders">48</h3><small>Website purchases</small></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon gold"><i class="fa-solid fa-hourglass-half"></i></div>
+                    <div class="stat-info"><span>New Orders</span><h3 id="webNewOrders">08</h3><small>Awaiting preparation</small></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple"><i class="fa-solid fa-kitchen-set"></i></div>
+                    <div class="stat-info"><span>Preparing</span><h3 id="webPreparingOrders">12</h3><small>Being prepared</small></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+                    <div class="stat-info"><span>Completed</span><h3 id="webCompletedOrders">28</h3><small>Ready or handed over</small></div>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Customer Order List</h2>
+                    <p>View and manage online orders</p>
+                </div>
+            </div>
+
+            <div class="orders-toolbar">
+                <input type="search" id="websiteOrderSearch" placeholder="Search order ID or customer...">
+                <select id="websiteOrderFilter">
+                    <option value="all">All Orders</option>
+                    <option value="new">New</option>
+                    <option value="preparing">Preparing</option>
+                    <option value="ready">Ready</option>
+                    <option value="completed">Completed</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Cake Details</th>
+                            <th>Amount</th>
+                            <th>Payment</th>
+                            <th>Order Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="websiteOrdersTable">
+                        <tr data-status="new">
+                            <td>#WEB001</td>
+                            <td><strong>Customer One</strong><small>98765 43210</small></td>
+                            <td>Chocolate Cake - 1 KG</td>
+                            <td>₹850</td>
+                            <td><span class="status-badge delivered">Paid</span></td>
+                            <td><span class="status-badge pending">New</span></td>
+                            <td><button class="order-update-button">Update</button></td>
+                        </tr>
+                        <tr data-status="preparing">
+                            <td>#WEB002</td>
+                            <td><strong>Customer Two</strong><small>98765 12345</small></td>
+                            <td>Black Forest - 2 KG</td>
+                            <td>₹1,500</td>
+                            <td><span class="status-badge delivered">Paid</span></td>
+                            <td><span class="status-badge processing">Preparing</span></td>
+                            <td><button class="order-update-button">Update</button></td>
+                        </tr>
+                        <tr data-status="ready">
+                            <td>#WEB003</td>
+                            <td><strong>Customer Three</strong><small>98765 98765</small></td>
+                            <td>Vanilla Cake - 1 KG</td>
+                            <td>₹750</td>
+                            <td><span class="status-badge pending">Pending</span></td>
+                            <td><span class="status-badge ready">Ready</span></td>
+                            <td><button class="order-update-button">Update</button></td>
+                        </tr>
+                        <tr data-status="completed">
+                            <td>#WEB004</td>
+                            <td><strong>Customer Four</strong><small>98765 56789</small></td>
+                            <td>Red Velvet - 1 KG</td>
+                            <td>₹1,200</td>
+                            <td><span class="status-badge delivered">Paid</span></td>
+                            <td><span class="status-badge delivered">Completed</span></td>
+                            <td><button class="order-update-button">Update</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="admin-footer">© 2026 FAHRENHEIT Main Shop Management System</div>
+        </section>
+    </main>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

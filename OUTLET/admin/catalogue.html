@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cake Catalogue | FAHRENHEIT</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="admin-dashboard-body">
+
+<div class="admin-layout">
+
+    <aside class="admin-sidebar">
+        <div class="admin-logo">
+            <div class="admin-logo-icon">F</div>
+            <div><h2>FAHRENHEIT</h2><span>MAIN SHOP ADMIN</span></div>
+        </div>
+
+        <div class="sidebar-section-title">MAIN MENU</div>
+        <nav class="admin-navigation">
+            <a href="admin-dashboard.html" class="admin-nav-link"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a>
+            <a href="outlets.html" class="admin-nav-link"><i class="fa-solid fa-store"></i><span>Outlet Management</span></a>
+            <a href="website-orders.html" class="admin-nav-link"><i class="fa-solid fa-cart-shopping"></i><span>Website Orders</span></a>
+            <a href="customers.html" class="admin-nav-link"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+            <a href="production.html" class="admin-nav-link"><i class="fa-solid fa-cake-candles"></i><span>Production</span></a>
+            <a href="distribution.html" class="admin-nav-link"><i class="fa-solid fa-truck-fast"></i><span>Distribution</span></a>
+            <a href="catalogue.html" class="admin-nav-link active"><i class="fa-solid fa-book-open"></i><span>Cake Catalogue</span></a>
+            <a href="inventory.html" class="admin-nav-link"><i class="fa-solid fa-boxes-stacked"></i><span>Inventory</span></a>
+            <a href="custom-requests.html" class="admin-nav-link"><i class="fa-solid fa-palette"></i><span>Custom Cake Requests</span></a>
+            <div class="sidebar-section-title">BUSINESS MANAGEMENT</div>
+            <a href="staff.html" class="admin-nav-link"><i class="fa-solid fa-user-tie"></i><span>Staff Management</span></a>
+            <a href="finance.html" class="admin-nav-link"><i class="fa-solid fa-wallet"></i><span>Finance & Reports</span></a>
+            <a href="website-control.html" class="admin-nav-link"><i class="fa-solid fa-globe"></i><span>Website Control</span></a>
+            <a href="notifications.html" class="admin-nav-link"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+            <a href="settings.html" class="admin-nav-link"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-profile">
+                <div class="profile-avatar">A</div>
+                <div><strong>Main Administrator</strong><span>Central Management</span></div>
+            </div>
+            <button class="admin-logout" id="adminLogout">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <div>
+                <h1>Cake Catalogue</h1>
+                <p>Manage products, prices and website availability</p>
+            </div>
+            <div class="topbar-actions">
+                <button class="notification-button" aria-label="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+                <div class="topbar-admin">
+                    <div class="profile-avatar">A</div>
+                    <div><strong>Administrator</strong><span>Main Shop</span></div>
+                </div>
+            </div>
+        </header>
+
+        <section class="admin-content">
+
+            <div class="catalogue-banner">
+                <div>
+                    <span>PRODUCT MANAGEMENT</span>
+                    <h2>FAHRENHEIT Cake Collection</h2>
+                    <p>Manage the central product catalogue shown on the customer website.</p>
+                </div>
+                <i class="fa-solid fa-cake-candles"></i>
+            </div>
+
+            <div class="section-heading">
+                <div><h2>Catalogue Overview</h2><p>Sample product statistics</p></div>
+                <span class="demo-label">DEMO DATA</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon red"><i class="fa-solid fa-cake-candles"></i></div>
+                    <div class="stat-info"><span>Total Products</span><h3 id="catalogueTotal">04</h3><small>Catalogue items</small></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fa-solid fa-eye"></i></div>
+                    <div class="stat-info"><span>Available</span><h3 id="catalogueAvailable">04</h3><small>Visible on website</small></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon gold"><i class="fa-solid fa-eye-slash"></i></div>
+                    <div class="stat-info"><span>Unavailable</span><h3 id="catalogueUnavailable">00</h3><small>Hidden or out of stock</small></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple"><i class="fa-solid fa-tags"></i></div>
+                    <div class="stat-info"><span>Categories</span><h3>04</h3><small>Sample categories</small></div>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div><h2>Product Catalogue</h2><p>Add, edit and control website products</p></div>
+                <button class="primary-admin-button" id="addProductBtn">
+                    <i class="fa-solid fa-plus"></i> Add New Cake
+                </button>
+            </div>
+
+            <div class="catalogue-toolbar">
+                <input type="search" id="productSearch" placeholder="Search cake name...">
+                <select id="productCategoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="birthday">Birthday Cakes</option>
+                    <option value="chocolate">Chocolate Cakes</option>
+                    <option value="premium">Premium Cakes</option>
+                    <option value="other">Other Cakes</option>
+                </select>
+                <select id="productAvailabilityFilter">
+                    <option value="all">All Availability</option>
+                    <option value="available">Available</option>
+                    <option value="unavailable">Unavailable</option>
+                </select>
+            </div>
+
+            <div class="catalogue-grid" id="catalogueGrid">
+
+                <article class="catalogue-product-card" data-category="chocolate" data-availability="available">
+                    <div class="product-image-box">
+                        <img src="../images/chocolate-cake.jpg.jpeg" alt="Chocolate Cake">
+                        <span class="product-availability available">Available</span>
+                    </div>
+                    <div class="catalogue-product-info">
+                        <span class="product-category">Chocolate Cakes</span>
+                        <h3>Chocolate Cake</h3>
+                        <p>Rich chocolate cake with a smooth chocolate finish.</p>
+                        <div class="product-card-footer">
+                            <strong>₹850</strong>
+                            <button class="edit-product-btn">Edit</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="catalogue-product-card" data-category="premium" data-availability="available">
+                    <div class="product-image-box">
+                        <img src="../images/black-forest.jpg.jpeg" alt="Black Forest Cake">
+                        <span class="product-availability available">Available</span>
+                    </div>
+                    <div class="catalogue-product-info">
+                        <span class="product-category">Premium Cakes</span>
+                        <h3>Black Forest</h3>
+                        <p>Classic chocolate and cream layered cake.</p>
+                        <div class="product-card-footer">
+                            <strong>₹950</strong>
+                            <button class="edit-product-btn">Edit</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="catalogue-product-card" data-category="other" data-availability="available">
+                    <div class="product-image-box">
+                        <img src="../images/vanilla-cake.jpg.jpeg" alt="Vanilla Cake">
+                        <span class="product-availability available">Available</span>
+                    </div>
+                    <div class="catalogue-product-info">
+                        <span class="product-category">Other Cakes</span>
+                        <h3>Vanilla Cake</h3>
+                        <p>Soft vanilla sponge with creamy frosting.</p>
+                        <div class="product-card-footer">
+                            <strong>₹750</strong>
+                            <button class="edit-product-btn">Edit</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="catalogue-product-card" data-category="birthday" data-availability="available">
+                    <div class="product-image-box">
+                        <img src="../images/red-velvet.jpg.jpeg" alt="Red Velvet Cake">
+                        <span class="product-availability available">Available</span>
+                    </div>
+                    <div class="catalogue-product-info">
+                        <span class="product-category">Birthday Cakes</span>
+                        <h3>Red Velvet</h3>
+                        <p>Red velvet sponge with smooth cream frosting.</p>
+                        <div class="product-card-footer">
+                            <strong>₹1,200</strong>
+                            <button class="edit-product-btn">Edit</button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="admin-footer">© 2026 FAHRENHEIT Main Shop Management System</div>
+        </section>
+    </main>
+</div>
+
+<!-- ADD / EDIT PRODUCT MODAL -->
+<div class="admin-modal" id="productModal">
+    <div class="admin-modal-box catalogue-modal-box">
+        <div class="modal-heading">
+            <div><h2 id="productModalTitle">Add New Cake</h2><p>Enter cake product information</p></div>
+            <button class="modal-close" id="closeProductModal" aria-label="Close">&times;</button>
+        </div>
+
+        <form id="productForm">
+            <label>Cake Name</label>
+            <input type="text" id="productName" placeholder="Enter cake name" required>
+
+            <label>Category</label>
+            <select id="productCategory" required>
+                <option value="">Select category</option>
+                <option value="birthday">Birthday Cakes</option>
+                <option value="chocolate">Chocolate Cakes</option>
+                <option value="premium">Premium Cakes</option>
+                <option value="other">Other Cakes</option>
+            </select>
+
+            <label>Price (₹)</label>
+            <input type="number" id="productPrice" min="1" step="0.01" placeholder="Enter price" required>
+
+            <label>Description</label>
+            <textarea id="productDescription" rows="3" placeholder="Describe the cake" required></textarea>
+
+            <label>Product Image</label>
+            <input type="file" id="productImage" accept="image/*">
+            <small class="catalogue-image-note">Choose an image from your computer. It will preview in this browser only.</small>
+
+            <label>Website Availability</label>
+            <select id="productAvailability">
+                <option value="available">Available</option>
+                <option value="unavailable">Unavailable</option>
+            </select>
+
+            <button type="submit" class="primary-admin-button modal-submit" id="saveProductBtn">Save Cake</button>
+        </form>
+        <p class="modal-note">Demo only: product changes are not permanently saved.</p>
+    </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

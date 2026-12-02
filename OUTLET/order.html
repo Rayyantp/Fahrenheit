@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place Order | FAHRENHEIT</title>
+    <link rel="stylesheet" href="css/outlet.css">
+</head>
+<body>
+
+    <div class="order-page">
+
+        <header class="order-header">
+            <div>
+                <h1>FAHRENHEIT</h1>
+                <p>Outlet Ordering Portal</p>
+            </div>
+
+            <a href="dashboard.html" class="back-link">
+                Back to Dashboard
+            </a>
+        </header>
+
+        <main class="order-content">
+
+            <section class="order-heading">
+                <div>
+                    <h2>Place New Order</h2>
+                    <p>Select cakes, choose sizes and enter quantities.</p>
+                </div>
+            </section>
+
+            <section class="catalogue-section">
+                <h3>Available Cakes</h3>
+                <div id="cakeCatalogue" class="cake-grid"></div>
+            </section>
+
+            <section class="cart-section">
+                <h3>Your Order</h3>
+
+                <div id="emptyCart" class="empty-cart">
+                    No cakes added yet.
+                </div>
+
+                <div id="cartItems"></div>
+
+                <div class="order-total">
+                    <span>Estimated Total</span>
+                    <strong id="cartTotal">₹0</strong>
+                </div>
+            </section>
+
+            <section class="delivery-section">
+                <h3>Order Details</h3>
+
+                <label for="deliveryDate">Requested Delivery Date</label>
+                <input type="date" id="deliveryDate">
+
+                <label for="orderNotes">Additional Notes</label>
+                <textarea id="orderNotes"
+                    placeholder="Enter any special instructions..."></textarea>
+
+                <button type="button" id="reviewOrderBtn">
+                    Review Order
+                </button>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="js/outlet.js"></script>
+</body>
+</html>

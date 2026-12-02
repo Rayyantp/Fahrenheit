@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | FAHRENHEIT</title>
+    <link rel="stylesheet" href="css/outlet.css">
+</head>
+<body>
+
+    <main class="order-page">
+
+        <header class="order-header">
+            <div>
+                <h2>FAHRENHEIT</h2>
+                <p>Outlet Ordering Portal</p>
+            </div>
+            <a href="dashboard.html">Back to Dashboard</a>
+        </header>
+
+        <section class="order-content">
+
+            <div class="order-heading">
+                <h1>My Orders</h1>
+                <p>View and track your outlet orders.</p>
+            </div>
+
+            <div class="cart-section">
+
+                <div class="orders-top">
+                    <h2>Order History</h2>
+                    <a href="order.html" class="add-to-order">
+                        + New Order
+                    </a>
+                </div>
+
+                <div class="orders-table-wrapper">
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Date</th>
+                                <th>Cake Details</th>
+                                <th>Quantity</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="ordersTableBody">
+                            <tr>
+                                <td colspan="6" class="empty-orders">
+                                    No orders available yet.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | FAHRENHEIT</title>
+    <link rel="stylesheet" href="css/outlet.css">
+</head>
+<body>
+
+    <main class="order-page">
+
+        <header class="order-header">
+            <div>
+                <h2>FAHRENHEIT</h2>
+                <p>Outlet Ordering Portal</p>
+            </div>
+            <a href="dashboard.html">Back to Dashboard</a>
+        </header>
+
+        <section class="order-content">
+
+            <div class="order-heading">
+                <h1>Outlet Settings</h1>
+                <p>Manage your outlet information and account details.</p>
+            </div>
+
+            <div class="cart-section">
+                <h2>Outlet Information</h2>
+
+                <form id="outletSettingsForm">
+
+                    <div class="settings-field">
+                        <label>Outlet Name</label>
+                        <input type="text" id="outletName"
+                               placeholder="Enter outlet name" required>
+                    </div>
+
+                    <div class="settings-field">
+                        <label>Manager Name</label>
+                        <input type="text" id="managerName"
+                               placeholder="Enter manager name" required>
+                    </div>
+
+                    <div class="settings-field">
+                        <label>Email Address</label>
+                        <input type="email" id="outletEmail"
+                               placeholder="Enter email address" required>
+                    </div>
+
+                    <div class="settings-field">
+                        <label>Phone Number</label>
+                        <input type="tel" id="outletPhone"
+                               placeholder="Enter phone number" required>
+                    </div>
+
+                    <div class="settings-field">
+                        <label>Outlet Address</label>
+                        <textarea id="outletAddress"
+                                  placeholder="Enter outlet address"
+                                  rows="4"></textarea>
+                    </div>
+
+                    <button type="submit" class="add-to-order">
+                        Save Changes
+                    </button>
+
+                </form>
+            </div>
+
+        </section>
+    </main>
+
+    <script>
+        document.getElementById("outletSettingsForm")
+        .addEventListener("submit", function(event) {
+            event.preventDefault();
+            alert("Settings form is ready. Database connection is not added yet.");
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management | FAHRENHEIT</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="admin-dashboard-body">
+
+<div class="admin-layout">
+
+    <aside class="admin-sidebar">
+        <div class="admin-logo">
+            <div class="admin-logo-icon">F</div>
+            <div><h2>FAHRENHEIT</h2><span>MAIN SHOP ADMIN</span></div>
+        </div>
+
+        <div class="sidebar-section-title">MAIN MENU</div>
+        <nav class="admin-navigation">
+            <a href="admin-dashboard.html" class="admin-nav-link"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a>
+            <a href="outlets.html" class="admin-nav-link"><i class="fa-solid fa-store"></i><span>Outlet Management</span></a>
+            <a href="website-orders.html" class="admin-nav-link"><i class="fa-solid fa-cart-shopping"></i><span>Website Orders</span></a>
+            <a href="customers.html" class="admin-nav-link"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+            <a href="production.html" class="admin-nav-link"><i class="fa-solid fa-cake-candles"></i><span>Production</span></a>
+            <a href="distribution.html" class="admin-nav-link"><i class="fa-solid fa-truck-fast"></i><span>Distribution</span></a>
+            <a href="catalogue.html" class="admin-nav-link"><i class="fa-solid fa-book-open"></i><span>Cake Catalogue</span></a>
+            <a href="inventory.html" class="admin-nav-link active"><i class="fa-solid fa-boxes-stacked"></i><span>Inventory</span></a>
+            <a href="custom-requests.html" class="admin-nav-link"><i class="fa-solid fa-cake-candles"></i><span>Cake Requests & Reminders</span></a>
+
+            <div class="sidebar-section-title">BUSINESS MANAGEMENT</div>
+            <a href="staff.html" class="admin-nav-link"><i class="fa-solid fa-user-tie"></i><span>Staff Management</span></a>
+            <a href="finance.html" class="admin-nav-link"><i class="fa-solid fa-wallet"></i><span>Finance & Reports</span></a>
+            <a href="website-control.html" class="admin-nav-link"><i class="fa-solid fa-globe"></i><span>Website Control</span></a>
+            <a href="notifications.html" class="admin-nav-link"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+            <a href="settings.html" class="admin-nav-link"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-profile">
+                <div class="profile-avatar">A</div>
+                <div><strong>Main Administrator</strong><span>Central Management</span></div>
+            </div>
+            <button class="admin-logout" id="adminLogout">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <div>
+                <h1>Inventory Management</h1>
+                <p>Manage ingredients, raw materials and stock levels</p>
+            </div>
+            <div class="topbar-actions">
+                <button class="notification-button" aria-label="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+                <div class="topbar-admin">
+                    <div class="profile-avatar">A</div>
+                    <div><strong>Administrator</strong><span>Main Shop</span></div>
+                </div>
+            </div>
+        </header>
+
+        <section class="admin-content">
+
+            <div class="inventory-banner">
+                <div>
+                    <span>MAIN SHOP STOCK CONTROL</span>
+                    <h2>Raw Materials & Inventory</h2>
+                    <p>Monitor ingredients and maintain sufficient stock for daily cake production.</p>
+                </div>
+                <i class="fa-solid fa-boxes-stacked"></i>
+            </div>
+
+            <div class="inventory-alert" id="inventoryAlert">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <div>
+                    <strong>Stock Level Monitoring</strong>
+                    <p>Materials reaching their reorder level will be identified automatically.</p>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Inventory Overview</h2>
+                    <p>Current raw material stock summary</p>
+                </div>
+                <span class="demo-label">DEMO DATA</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon red"><i class="fa-solid fa-boxes-stacked"></i></div>
+                    <div class="stat-info"><span>Total Materials</span><h3 id="inventoryTotal">08</h3><small>Registered materials</small></div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon gold"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div class="stat-info"><span>Low Stock</span><h3 id="inventoryLow">02</h3><small>Reorder required</small></div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple"><i class="fa-solid fa-circle-xmark"></i></div>
+                    <div class="stat-info"><span>Out of Stock</span><h3 id="inventoryOut">00</h3><small>Unavailable materials</small></div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                    <div class="stat-info"><span>Stock Value</span><h3 id="inventoryValue">₹0</h3><small>Estimated purchase value</small></div>
+                </div>
+            </div>
+
+            <div class="section-heading inventory-table-heading">
+                <div>
+                    <h2>Raw Materials</h2>
+                    <p>Manage all ingredients used in cake production</p>
+                </div>
+                <button class="primary-admin-button" id="addMaterialBtn">
+                    <i class="fa-solid fa-plus"></i> Add Material
+                </button>
+            </div>
+
+            <div class="inventory-filters">
+                <input type="search" id="inventorySearch" placeholder="Search material...">
+
+                <select id="inventoryCategoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="Baking Ingredients">Baking Ingredients</option>
+                    <option value="Dairy Products">Dairy Products</option>
+                    <option value="Decoration">Decoration</option>
+                    <option value="Other Materials">Other Materials</option>
+                </select>
+
+                <select id="inventoryStockFilter">
+                    <option value="all">All Stock Levels</option>
+                    <option value="available">Available</option>
+                    <option value="low">Low Stock</option>
+                    <option value="out">Out of Stock</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table class="admin-table inventory-table">
+                    <thead>
+                        <tr>
+                            <th>Material ID</th>
+                            <th>Material Name</th>
+                            <th>Category</th>
+                            <th>Available Stock</th>
+                            <th>Reorder Level</th>
+                            <th>Unit Cost</th>
+                            <th>Stock Value</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="inventory-note">
+                <i class="fa-solid fa-circle-info"></i>
+                <p>Stock values are calculated using available quantity × unit cost. All changes are currently demonstration data and will reset when the page is refreshed.</p>
+            </div>
+
+            <div class="admin-footer">© 2026 FAHRENHEIT Main Shop Management System</div>
+
+        </section>
+    </main>
+</div>
+
+<!-- ADD / EDIT MATERIAL MODAL -->
+<div class="admin-modal" id="materialModal">
+    <div class="admin-modal-box inventory-modal-box">
+
+        <div class="modal-heading">
+            <div>
+                <h2 id="materialModalTitle">Add New Material</h2>
+                <p>Enter raw material and stock information</p>
+            </div>
+            <button class="modal-close" id="closeMaterialModal" aria-label="Close">&times;</button>
+        </div>
+
+        <form id="materialForm">
+
+            <label>Material Name</label>
+            <input type="text" id="materialName" placeholder="Example: Wheat Flour" required>
+
+            <label>Category</label>
+            <select id="materialCategory" required>
+                <option value="">Select category</option>
+                <option value="Baking Ingredients">Baking Ingredients</option>
+                <option value="Dairy Products">Dairy Products</option>
+                <option value="Decoration">Decoration</option>
+                <option value="Other Materials">Other Materials</option>
+            </select>
+
+            <div class="inventory-form-row">
+                <div>
+                    <label>Available Quantity</label>
+                    <input type="number" id="materialQuantity" min="0" step="0.01" placeholder="0" required>
+                </div>
+                <div>
+                    <label>Unit</label>
+                    <select id="materialUnit" required>
+                        <option value="kg">Kilogram (kg)</option>
+                        <option value="g">Gram (g)</option>
+                        <option value="litre">Litre</option>
+                        <option value="ml">Millilitre (ml)</option>
+                        <option value="pieces">Pieces</option>
+                        <option value="packets">Packets</option>
+                        <option value="boxes">Boxes</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="inventory-form-row">
+                <div>
+                    <label>Reorder Level</label>
+                    <input type="number" id="materialReorder" min="0" step="0.01" placeholder="Minimum stock" required>
+                </div>
+                <div>
+                    <label>Unit Cost (₹)</label>
+                    <input type="number" id="materialCost" min="0" step="0.01" placeholder="Purchase cost" required>
+                </div>
+            </div>
+
+            <button type="submit" class="primary-admin-button modal-submit">
+                Save Material
+            </button>
+        </form>
+
+        <p class="modal-note">This is currently a frontend demonstration. Database storage will be added later.</p>
+    </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

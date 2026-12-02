@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outlet Management | FAHRENHEIT</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="admin-dashboard-body">
+
+<div class="admin-layout">
+
+    <aside class="admin-sidebar">
+        <div class="admin-logo">
+            <div class="admin-logo-icon">F</div>
+            <div>
+                <h2>FAHRENHEIT</h2>
+                <span>MAIN SHOP ADMIN</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section-title">MAIN MENU</div>
+
+        <nav class="admin-navigation">
+            <a href="admin-dashboard.html" class="admin-nav-link">
+                <i class="fa-solid fa-chart-pie"></i><span>Dashboard</span>
+            </a>
+            <a href="outlets.html" class="admin-nav-link active">
+                <i class="fa-solid fa-store"></i><span>Outlet Management</span>
+            </a>
+            <a href="website-orders.html" class="admin-nav-link">
+                <i class="fa-solid fa-cart-shopping"></i><span>Website Orders</span>
+            </a>
+            <a href="customers.html" class="admin-nav-link">
+                <i class="fa-solid fa-users"></i><span>Customers</span>
+            </a>
+            <a href="production.html" class="admin-nav-link">
+                <i class="fa-solid fa-cake-candles"></i><span>Production</span>
+            </a>
+            <a href="distribution.html" class="admin-nav-link">
+                <i class="fa-solid fa-truck-fast"></i><span>Distribution</span>
+            </a>
+            <a href="catalogue.html" class="admin-nav-link">
+                <i class="fa-solid fa-book-open"></i><span>Cake Catalogue</span>
+            </a>
+            <a href="inventory.html" class="admin-nav-link">
+                <i class="fa-solid fa-boxes-stacked"></i><span>Inventory</span>
+            </a>
+            <a href="custom-requests.html" class="admin-nav-link">
+                <i class="fa-solid fa-palette"></i><span>Custom Cake Requests</span>
+            </a>
+            <div class="sidebar-section-title">BUSINESS MANAGEMENT</div>
+            <a href="staff.html" class="admin-nav-link">
+                <i class="fa-solid fa-user-tie"></i><span>Staff Management</span>
+            </a>
+            <a href="finance.html" class="admin-nav-link">
+                <i class="fa-solid fa-wallet"></i><span>Finance & Reports</span>
+            </a>
+            <a href="website-control.html" class="admin-nav-link">
+                <i class="fa-solid fa-globe"></i><span>Website Control</span>
+            </a>
+            <a href="notifications.html" class="admin-nav-link">
+                <i class="fa-solid fa-bell"></i><span>Notifications</span>
+            </a>
+            <a href="settings.html" class="admin-nav-link">
+                <i class="fa-solid fa-gear"></i><span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-profile">
+                <div class="profile-avatar">A</div>
+                <div>
+                    <strong>Main Administrator</strong>
+                    <span>Central Management</span>
+                </div>
+            </div>
+            <button class="admin-logout" id="adminLogout">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <div>
+                <h1>Outlet Management</h1>
+                <p>Manage all FAHRENHEIT branches from the main shop</p>
+            </div>
+            <div class="topbar-actions">
+                <button class="notification-button" aria-label="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+                <div class="topbar-admin">
+                    <div class="profile-avatar">A</div>
+                    <div>
+                        <strong>Administrator</strong>
+                        <span>Main Shop</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="admin-content">
+
+            <div class="section-heading outlet-heading">
+                <div>
+                    <h2>All Outlets</h2>
+                    <p>Overview of your branch network</p>
+                </div>
+                <button class="primary-admin-button" id="addOutletBtn">
+                    <i class="fa-solid fa-plus"></i> Add New Outlet
+                </button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon red"><i class="fa-solid fa-store"></i></div>
+                    <div class="stat-info">
+                        <span>Total Outlets</span><h3 id="totalOutlets">3</h3>
+                        <small>Registered branches</small>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+                    <div class="stat-info">
+                        <span>Active Outlets</span><h3 id="activeOutlets">3</h3>
+                        <small>Currently active</small>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon gold"><i class="fa-solid fa-cart-shopping"></i></div>
+                    <div class="stat-info">
+                        <span>Today's Orders</span><h3>64</h3>
+                        <small>Sample figure</small>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                    <div class="stat-info">
+                        <span>Outlet Sales</span><h3>₹32,400</h3>
+                        <small>Sample figure</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="outlet-toolbar">
+                <div class="outlet-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="outletSearch" placeholder="Search outlet name or location...">
+                </div>
+                <select id="outletFilter">
+                    <option value="all">All Outlets</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+            </div>
+
+            <div class="outlet-grid" id="outletGrid">
+
+                <article class="outlet-card" data-status="active">
+                    <div class="outlet-card-top">
+                        <div class="outlet-icon"><i class="fa-solid fa-store"></i></div>
+                        <span class="outlet-status active-status">Active</span>
+                    </div>
+                    <h3>Malappuram Outlet</h3>
+                    <p><i class="fa-solid fa-location-dot"></i> Malappuram, Kerala</p>
+                    <div class="outlet-details">
+                        <div><span>Manager</span><strong>Manager One</strong></div>
+                        <div><span>Today's Orders</span><strong>24</strong></div>
+                        <div><span>Outlet Code</span><strong>FH-001</strong></div>
+                    </div>
+                    <button class="outlet-view-btn">View Outlet</button>
+                </article>
+
+                <article class="outlet-card" data-status="active">
+                    <div class="outlet-card-top">
+                        <div class="outlet-icon"><i class="fa-solid fa-store"></i></div>
+                        <span class="outlet-status active-status">Active</span>
+                    </div>
+                    <h3>Kozhikode Outlet</h3>
+                    <p><i class="fa-solid fa-location-dot"></i> Kozhikode, Kerala</p>
+                    <div class="outlet-details">
+                        <div><span>Manager</span><strong>Manager Two</strong></div>
+                        <div><span>Today's Orders</span><strong>18</strong></div>
+                        <div><span>Outlet Code</span><strong>FH-002</strong></div>
+                    </div>
+                    <button class="outlet-view-btn">View Outlet</button>
+                </article>
+
+                <article class="outlet-card" data-status="active">
+                    <div class="outlet-card-top">
+                        <div class="outlet-icon"><i class="fa-solid fa-store"></i></div>
+                        <span class="outlet-status active-status">Active</span>
+                    </div>
+                    <h3>Vengara Outlet</h3>
+                    <p><i class="fa-solid fa-location-dot"></i> Vengara, Malappuram</p>
+                    <div class="outlet-details">
+                        <div><span>Manager</span><strong>Manager Three</strong></div>
+                        <div><span>Today's Orders</span><strong>22</strong></div>
+                        <div><span>Outlet Code</span><strong>FH-003</strong></div>
+                    </div>
+                    <button class="outlet-view-btn">View Outlet</button>
+                </article>
+
+            </div>
+
+            <div class="admin-footer">
+                © 2026 FAHRENHEIT Main Shop Management System
+            </div>
+
+        </section>
+    </main>
+</div>
+
+<!-- ADD OUTLET MODAL -->
+<div class="admin-modal" id="outletModal">
+    <div class="admin-modal-box">
+        <div class="modal-heading">
+            <div>
+                <h2>Add New Outlet</h2>
+                <p>Register a new FAHRENHEIT branch</p>
+            </div>
+            <button id="closeOutletModal" class="modal-close" aria-label="Close">&times;</button>
+        </div>
+
+        <form id="outletForm">
+            <label>Outlet Name</label>
+            <input type="text" id="newOutletName" placeholder="Enter outlet name" required>
+
+            <label>Location</label>
+            <input type="text" id="newOutletLocation" placeholder="Enter location" required>
+
+            <label>Outlet Manager</label>
+            <input type="text" id="newOutletManager" placeholder="Enter manager name" required>
+
+            <label>Outlet Code</label>
+            <input type="text" id="newOutletCode" placeholder="Example: FH-004" required>
+
+            <button type="submit" class="primary-admin-button modal-submit">
+                Register Outlet
+            </button>
+        </form>
+        <p class="modal-note">Demo only: outlet information is not saved permanently yet.</p>
+    </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

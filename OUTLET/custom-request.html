@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Cake Request | FAHRENHEIT</title>
+    <link rel="stylesheet" href="css/outlet.css">
+</head>
+<body>
+
+<main class="order-page">
+
+    <header class="order-header">
+        <div>
+            <h2>FAHRENHEIT</h2>
+            <p>Outlet Ordering Portal</p>
+        </div>
+        <a href="dashboard.html">Back to Dashboard</a>
+    </header>
+
+    <section class="order-content">
+
+        <div class="order-heading">
+            <h1>Custom Cake Request</h1>
+            <p>Request a special cake for your outlet.</p>
+        </div>
+
+        <div class="cart-section">
+
+            <form id="customCakeForm">
+
+                <div class="settings-field">
+                    <label>Cake Name</label>
+                    <input type="text" placeholder="Enter cake name" required>
+                </div>
+
+                <div class="settings-field">
+                    <label>Cake Description</label>
+                    <textarea rows="3" placeholder="Describe the cake design and requirements" required></textarea>
+                </div>
+
+                 <div class="settings-field">
+                 <label>Voice Description (Optional)</label>
+
+                <p>Record your voice to explain the cake design and special requirements.</p>
+
+                   <button type="button" id="startRecording">
+                   🎙 Start Recording
+                </button>
+
+                   <button type="button" id="stopRecording" disabled>
+                    ⏹ Stop Recording
+                 </button>
+
+                 <audio id="voicePlayback" controls style="display:none; margin-top:15px; width:100%;"></audio>
+
+                     <p id="recordingStatus">No recording yet.</p>
+                </div>
+
+
+                <div class="settings-field">
+                    <label>Reference Image</label>
+                    <input type="file" accept="image/*">
+                </div>
+
+                <div class="settings-field">
+                    <label>Cake Size</label>
+                    <select required>
+                        <option value="">Select size</option>
+                        <option>½ KG</option>
+                        <option>1 KG</option>
+                        <option>1½ KG</option>
+                        <option>2 KG</option>
+                        <option>Custom Size</option>
+                    </select>
+                </div>
+
+                <div class="settings-field">
+                    <label>Quantity</label>
+                    <input type="number" min="1" value="1" required>
+                </div>
+
+                <div class="settings-field">
+                    <label>Required Delivery Date</label>
+                    <input type="date" required>
+                </div>
+
+                <div class="settings-field">
+                    <label>Additional Instructions</label>
+                    <textarea rows="3" placeholder="Any additional requirements"></textarea>
+                </div>
+
+                <button type="submit" class="add-to-order">
+                    Submit Custom Request
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+let mediaRecorder;
+let audioChunks = [];
+
+const startBtn = document.getElementById("startRecording");
+const stopBtn = document.getElementById("stopRecording");
+const playback = document.getElementById("voicePlayback");
+const statusText = document.getElementById("recordingStatus");
+
+startBtn.addEventListener("click", async function() {
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+            audio: true
+        });
+
+        mediaRecorder = new MediaRecorder(stream);
+        audioChunks = [];
+
+        mediaRecorder.ondataavailable = function(event) {
+            if (event.data.size > 0) {
+                audioChunks.push(event.data);
+            }
+        };
+
+        mediaRecorder.onstop = function() {
+            const audioBlob = new Blob(audioChunks, {
+                type: mediaRecorder.mimeType
+            });
+
+            playback.src = URL.createObjectURL(audioBlob);
+            playback.style.display = "block";
+            statusText.textContent = "Recording completed. You can listen below.";
+
+            stream.getTracks().forEach(track => track.stop());
+        };
+
+        mediaRecorder.start();
+
+        startBtn.disabled = true;
+        stopBtn.disabled = false;
+        statusText.textContent = "Recording in progress...";
+
+    } catch (error) {
+        statusText.textContent =
+            "Microphone permission is unavailable. Please allow microphone access.";
+    }
+});
+
+stopBtn.addEventListener("click", function() {
+    if (mediaRecorder && mediaRecorder.state === "recording") {
+        mediaRecorder.stop();
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+    }
+});
+
+document.getElementById("customCakeForm")
+.addEventListener("submit", function(event) {
+    event.preventDefault();
+    alert("Custom request form is ready. Backend submission will be added later.");
+});
+</script>
+

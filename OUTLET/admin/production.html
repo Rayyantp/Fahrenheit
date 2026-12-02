@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Production Management | FAHRENHEIT</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="admin-dashboard-body">
+
+<div class="admin-layout">
+
+    <aside class="admin-sidebar">
+        <div class="admin-logo">
+            <div class="admin-logo-icon">F</div>
+            <div><h2>FAHRENHEIT</h2><span>MAIN SHOP ADMIN</span></div>
+        </div>
+
+        <div class="sidebar-section-title">MAIN MENU</div>
+        <nav class="admin-navigation">
+            <a href="admin-dashboard.html" class="admin-nav-link"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a>
+            <a href="outlets.html" class="admin-nav-link"><i class="fa-solid fa-store"></i><span>Outlet Management</span></a>
+            <a href="website-orders.html" class="admin-nav-link"><i class="fa-solid fa-cart-shopping"></i><span>Website Orders</span></a>
+            <a href="customers.html" class="admin-nav-link"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+            <a href="production.html" class="admin-nav-link active"><i class="fa-solid fa-cake-candles"></i><span>Production</span></a>
+            <a href="distribution.html" class="admin-nav-link"><i class="fa-solid fa-truck-fast"></i><span>Distribution</span></a>
+            <a href="catalogue.html" class="admin-nav-link"><i class="fa-solid fa-book-open"></i><span>Cake Catalogue</span></a>
+            <a href="inventory.html" class="admin-nav-link"><i class="fa-solid fa-boxes-stacked"></i><span>Inventory</span></a>
+            <a href="custom-requests.html" class="admin-nav-link"><i class="fa-solid fa-palette"></i><span>Custom Cake Requests</span></a>
+
+            <div class="sidebar-section-title">BUSINESS MANAGEMENT</div>
+            <a href="staff.html" class="admin-nav-link"><i class="fa-solid fa-user-tie"></i><span>Staff Management</span></a>
+            <a href="finance.html" class="admin-nav-link"><i class="fa-solid fa-wallet"></i><span>Finance & Reports</span></a>
+            <a href="website-control.html" class="admin-nav-link"><i class="fa-solid fa-globe"></i><span>Website Control</span></a>
+            <a href="notifications.html" class="admin-nav-link"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+            <a href="settings.html" class="admin-nav-link"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-profile">
+                <div class="profile-avatar">A</div>
+                <div><strong>Main Administrator</strong><span>Central Management</span></div>
+            </div>
+            <button class="admin-logout" id="adminLogout">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <div>
+                <h1>Production Management</h1>
+                <p>Plan and monitor cake manufacturing at the main shop</p>
+            </div>
+            <div class="topbar-actions">
+                <button class="notification-button" aria-label="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+                <div class="topbar-admin">
+                    <div class="profile-avatar">A</div>
+                    <div><strong>Administrator</strong><span>Main Shop</span></div>
+                </div>
+            </div>
+        </header>
+
+        <section class="admin-content">
+
+            <div class="production-welcome">
+                <div>
+                    <span>MAIN SHOP OPERATIONS</span>
+                    <h2>Daily Cake Production</h2>
+                    <p>Organise production according to outlet requirements and direct customer orders.</p>
+                </div>
+                <i class="fa-solid fa-cake-candles"></i>
+            </div>
+
+            <div class="section-heading">
+                <div><h2>Production Overview</h2><p>Sample production figures</p></div>
+                <span class="demo-label">DEMO DATA</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon red"><i class="fa-solid fa-list-check"></i></div>
+                    <div class="stat-info"><span>Planned Today</span><h3 id="plannedCount">120</h3><small>Cakes scheduled</small></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fa-solid fa-check-circle"></i></div>
+                    <div class="stat-info"><span>Completed</span><h3 id="completedCount">72</h3><small>Cakes completed</small></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon gold"><i class="fa-solid fa-hourglass-half"></i></div>
+                    <div class="stat-info"><span>In Progress</span><h3 id="progressCount">35</h3><small>Currently being made</small></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple"><i class="fa-solid fa-clock"></i></div>
+                    <div class="stat-info"><span>Remaining</span><h3 id="remainingCount">13</h3><small>Not yet completed</small></div>
+                </div>
+            </div>
+
+            <div class="production-progress-card">
+                <div class="progress-heading">
+                    <div><h3>Today's Production Progress</h3><p>Overall completion</p></div>
+                    <strong id="productionPercentage">60%</strong>
+                </div>
+                <div class="progress-track"><div id="productionProgressBar" class="progress-fill"></div></div>
+                <div class="progress-legend">
+                    <span>Completed: 72</span>
+                    <span>Planned: 120</span>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div><h2>Production Schedule</h2><p>Manage planned cake batches</p></div>
+                <button class="primary-admin-button" id="addProductionBtn">
+                    <i class="fa-solid fa-plus"></i> Add Production
+                </button>
+            </div>
+
+            <div class="production-toolbar">
+                <input type="search" id="productionSearch" placeholder="Search cake or batch...">
+                <select id="productionFilter">
+                    <option value="all">All Status</option>
+                    <option value="planned">Planned</option>
+                    <option value="progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table class="admin-table production-table">
+                    <thead>
+                        <tr>
+                            <th>Batch ID</th>
+                            <th>Cake Name</th>
+                            <th>Quantity</th>
+                            <th>Destination</th>
+                            <th>Scheduled Time</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productionTableBody">
+                        <tr data-status="completed">
+                            <td>#PR001</td><td>Chocolate Cake</td><td>30</td>
+                            <td>Main Shop</td><td>08:00 AM</td>
+                            <td><span class="status-badge delivered">Completed</span></td>
+                            <td><button class="production-action">Update</button></td>
+                        </tr>
+                        <tr data-status="progress">
+                            <td>#PR002</td><td>Black Forest</td><td>25</td>
+                            <td>Malappuram Outlet</td><td>09:30 AM</td>
+                            <td><span class="status-badge processing">In Progress</span></td>
+                            <td><button class="production-action">Update</button></td>
+                        </tr>
+                        <tr data-status="planned">
+                            <td>#PR003</td><td>Vanilla Cake</td><td>35</td>
+                            <td>Kozhikode Outlet</td><td>11:00 AM</td>
+                            <td><span class="status-badge pending">Planned</span></td>
+                            <td><button class="production-action">Update</button></td>
+                        </tr>
+                        <tr data-status="progress">
+                            <td>#PR004</td><td>Red Velvet</td><td>30</td>
+                            <td>Vengara Outlet</td><td>12:30 PM</td>
+                            <td><span class="status-badge processing">In Progress</span></td>
+                            <td><button class="production-action">Update</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="admin-footer">© 2026 FAHRENHEIT Main Shop Management System</div>
+        </section>
+    </main>
+</div>
+
+<!-- ADD PRODUCTION MODAL -->
+<div class="admin-modal" id="productionModal">
+    <div class="admin-modal-box">
+        <div class="modal-heading">
+            <div><h2>New Production Batch</h2><p>Schedule a cake production batch</p></div>
+            <button class="modal-close" id="closeProductionModal" aria-label="Close">&times;</button>
+        </div>
+
+        <form id="productionForm">
+            <label>Cake Name</label>
+            <input type="text" id="productionCake" placeholder="Enter cake name" required>
+
+            <label>Quantity</label>
+            <input type="number" id="productionQuantity" min="1" placeholder="Number of cakes" required>
+
+            <label>Destination</label>
+            <select id="productionDestination" required>
+                <option value="">Select destination</option>
+                <option>Main Shop</option>
+                <option>Malappuram Outlet</option>
+                <option>Kozhikode Outlet</option>
+                <option>Vengara Outlet</option>
+            </select>
+
+            <label>Scheduled Time</label>
+            <input type="time" id="productionTime" required>
+
+            <button type="submit" class="primary-admin-button modal-submit">Add Production Batch</button>
+        </form>
+        <p class="modal-note">Demo only: production data is not saved permanently.</p>
+    </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

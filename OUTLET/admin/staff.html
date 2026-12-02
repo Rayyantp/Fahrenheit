@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Management | FAHRENHEIT</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="admin-dashboard-body">
+
+<div class="admin-layout">
+
+    <aside class="admin-sidebar">
+        <div class="admin-logo">
+            <div class="admin-logo-icon">F</div>
+            <div><h2>FAHRENHEIT</h2><span>MAIN SHOP ADMIN</span></div>
+        </div>
+
+        <div class="sidebar-section-title">MAIN MENU</div>
+        <nav class="admin-navigation">
+            <a href="admin-dashboard.html" class="admin-nav-link"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a>
+            <a href="outlets.html" class="admin-nav-link"><i class="fa-solid fa-store"></i><span>Outlet Management</span></a>
+            <a href="website-orders.html" class="admin-nav-link"><i class="fa-solid fa-cart-shopping"></i><span>Website Orders</span></a>
+            <a href="customers.html" class="admin-nav-link"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+            <a href="production.html" class="admin-nav-link"><i class="fa-solid fa-cake-candles"></i><span>Production</span></a>
+            <a href="distribution.html" class="admin-nav-link"><i class="fa-solid fa-truck-fast"></i><span>Distribution</span></a>
+            <a href="catalogue.html" class="admin-nav-link"><i class="fa-solid fa-book-open"></i><span>Cake Catalogue</span></a>
+            <a href="inventory.html" class="admin-nav-link"><i class="fa-solid fa-boxes-stacked"></i><span>Inventory</span></a>
+            <a href="custom-requests.html" class="admin-nav-link"><i class="fa-solid fa-cake-candles"></i><span>Cake Requests & Reminders</span></a>
+
+            <div class="sidebar-section-title">BUSINESS MANAGEMENT</div>
+            <a href="staff.html" class="admin-nav-link active"><i class="fa-solid fa-user-tie"></i><span>Staff Management</span></a>
+            <a href="finance.html" class="admin-nav-link"><i class="fa-solid fa-wallet"></i><span>Finance & Reports</span></a>
+            <a href="website-control.html" class="admin-nav-link"><i class="fa-solid fa-globe"></i><span>Website Control</span></a>
+            <a href="notifications.html" class="admin-nav-link"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+            <a href="settings.html" class="admin-nav-link"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-profile">
+                <div class="profile-avatar">A</div>
+                <div><strong>Main Administrator</strong><span>Central Management</span></div>
+            </div>
+            <button class="admin-logout" id="adminLogout">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <div>
+                <h1>Staff Management</h1>
+                <p>Manage employees, job roles and system access</p>
+            </div>
+            <div class="topbar-actions">
+                <button class="notification-button" aria-label="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+                <div class="topbar-admin">
+                    <div class="profile-avatar">A</div>
+                    <div><strong>Administrator</strong><span>Main Shop</span></div>
+                </div>
+            </div>
+        </header>
+
+        <section class="admin-content">
+
+            <div class="staff-banner">
+                <div>
+                    <span>FAHRENHEIT TEAM MANAGEMENT</span>
+                    <h2>People Behind Every Cake</h2>
+                    <p>Organise your team across the main shop and all outlet branches.</p>
+                </div>
+                <i class="fa-solid fa-people-group"></i>
+            </div>
+
+            <div class="section-heading">
+                <div><h2>Staff Overview</h2><p>Current employee summary</p></div>
+                <span class="demo-label">DEMO DATA</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon red"><i class="fa-solid fa-users"></i></div>
+                    <div class="stat-info"><span>Total Staff</span><h3 id="staffTotal">06</h3><small>Registered employees</small></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fa-solid fa-user-check"></i></div>
+                    <div class="stat-info"><span>Active Staff</span><h3 id="staffActive">05</h3><small>Active accounts</small></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon gold"><i class="fa-solid fa-store"></i></div>
+                    <div class="stat-info"><span>Outlet Staff</span><h3 id="staffOutlet">03</h3><small>Assigned to outlets</small></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple"><i class="fa-solid fa-user-shield"></i></div>
+                    <div class="stat-info"><span>Managers</span><h3 id="staffManagers">02</h3><small>Management roles</small></div>
+                </div>
+            </div>
+
+            <div class="section-heading staff-list-heading">
+                <div><h2>Employee Directory</h2><p>View and manage all registered employees</p></div>
+                <button class="primary-admin-button" id="addStaffBtn">
+                    <i class="fa-solid fa-plus"></i> Add Staff
+                </button>
+            </div>
+
+            <div class="staff-filters">
+                <input type="search" id="staffSearch" placeholder="Search name, ID or phone...">
+
+                <select id="staffRoleFilter">
+                    <option value="all">All Roles</option>
+                    <option value="Administrator">Administrator</option>
+                    <option value="Manager">Manager</option>
+                    <option value="Production Staff">Production Staff</option>
+                    <option value="Sales Staff">Sales Staff</option>
+                    <option value="Delivery Staff">Delivery Staff</option>
+                    <option value="Outlet Staff">Outlet Staff</option>
+                </select>
+
+                <select id="staffStatusFilter">
+                    <option value="all">All Status</option>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table class="admin-table staff-table">
+                    <thead>
+                        <tr>
+                            <th>Staff ID</th>
+                            <th>Employee</th>
+                            <th>Phone</th>
+                            <th>Role</th>
+                            <th>Assigned Location</th>
+                            <th>Joining Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="staffTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="staff-permission-section">
+                <div class="section-heading">
+                    <div><h2>Role & Access Overview</h2><p>Example responsibilities for each staff role</p></div>
+                </div>
+
+                <div class="staff-role-grid">
+                    <div class="staff-role-card">
+                        <i class="fa-solid fa-user-shield"></i>
+                        <h3>Administrator</h3>
+                        <p>Full central system management and configuration.</p>
+                    </div>
+                    <div class="staff-role-card">
+                        <i class="fa-solid fa-user-tie"></i>
+                        <h3>Manager</h3>
+                        <p>Manage assigned operations, staff and reports.</p>
+                    </div>
+                    <div class="staff-role-card">
+                        <i class="fa-solid fa-kitchen-set"></i>
+                        <h3>Production Staff</h3>
+                        <p>View production schedules and update preparation tasks.</p>
+                    </div>
+                    <div class="staff-role-card">
+                        <i class="fa-solid fa-truck"></i>
+                        <h3>Delivery Staff</h3>
+                        <p>View assigned dispatches and update delivery status.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-footer">© 2026 FAHRENHEIT Main Shop Management System</div>
+        </section>
+    </main>
+</div>
+
+<!-- ADD / EDIT STAFF MODAL -->
+<div class="admin-modal" id="staffModal">
+    <div class="admin-modal-box staff-modal-box">
+        <div class="modal-heading">
+            <div>
+                <h2 id="staffModalTitle">Add New Staff</h2>
+                <p>Enter employee information and assign a role</p>
+            </div>
+            <button class="modal-close" id="closeStaffModal" aria-label="Close">&times;</button>
+        </div>
+
+        <form id="staffForm">
+            <label>Employee Name</label>
+            <input type="text" id="staffName" placeholder="Enter full name" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="staffPhone" placeholder="Enter phone number" required>
+
+            <label>Email Address</label>
+            <input type="email" id="staffEmail" placeholder="Enter email address">
+
+            <label>Job Role</label>
+            <select id="staffRole" required>
+                <option value="">Select role</option>
+                <option value="Administrator">Administrator</option>
+                <option value="Manager">Manager</option>
+                <option value="Production Staff">Production Staff</option>
+                <option value="Sales Staff">Sales Staff</option>
+                <option value="Delivery Staff">Delivery Staff</option>
+                <option value="Outlet Staff">Outlet Staff</option>
+            </select>
+
+            <label>Assigned Location</label>
+            <select id="staffLocation" required>
+                <option value="Main Shop">Main Shop</option>
+                <option value="Malappuram Outlet">Malappuram Outlet</option>
+                <option value="Kozhikode Outlet">Kozhikode Outlet</option>
+                <option value="Vengara Outlet">Vengara Outlet</option>
+            </select>
+
+            <label>Joining Date</label>
+            <input type="date" id="staffJoiningDate" required>
+
+            <label>Account Status</label>
+            <select id="staffStatus">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+            </select>
+
+            <button type="submit" class="primary-admin-button modal-submit">Save Employee</button>
+        </form>
+
+        <p class="modal-note">This is demonstration data. Secure employee accounts and permissions will be implemented with the backend.</p>
+    </div>
+</div>
+
+<!-- STAFF DETAILS MODAL -->
+<div class="admin-modal" id="staffDetailsModal">
+    <div class="admin-modal-box">
+        <div class="modal-heading">
+            <div><h2>Employee Details</h2><p>Employee information</p></div>
+            <button class="modal-close" id="closeStaffDetails" aria-label="Close">&times;</button>
+        </div>
+        <div id="staffDetailsContent" class="staff-details-content"></div>
+    </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

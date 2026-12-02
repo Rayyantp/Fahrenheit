@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reminder Settings | FAHRENHEIT</title>
+    <link rel="stylesheet" href="css/outlet.css">
+</head>
+<body>
+
+<main class="order-page">
+
+    <header class="order-header">
+        <div>
+            <h2>FAHRENHEIT</h2>
+            <p>Reminder Management</p>
+        </div>
+        <a href="dashboard.html">Back to Dashboard</a>
+    </header>
+
+    <section class="order-content">
+
+        <div class="order-heading">
+            <h1>Preparation Reminder Settings</h1>
+            <p>Configure notifications for upcoming cake orders.</p>
+        </div>
+
+        <div class="cart-section">
+
+            <form id="reminderForm">
+
+                <div class="settings-field">
+                    <label>Admin / Cake Shop Phone Number</label>
+                    <input type="tel" id="adminPhone"
+                           placeholder="Enter phone number with country code"
+                           required>
+                </div>
+
+                <div class="settings-field">
+                    <label>WhatsApp Reminders</label>
+                    <select id="whatsappReminder">
+                        <option value="yes">Enabled</option>
+                        <option value="no">Disabled</option>
+                    </select>
+                </div>
+
+                <div class="settings-field">
+                    <label>SMS Reminders</label>
+                    <select id="smsReminder">
+                        <option value="yes">Enabled</option>
+                        <option value="no">Disabled</option>
+                    </select>
+                </div>
+
+                <div class="settings-field">
+                    <label>Reminder Schedule</label>
+                    <select id="reminderTime">
+                        <option value="1">1 day before delivery</option>
+                        <option value="2">2 days before delivery</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="add-to-order">
+                    Save Reminder Settings
+                </button>
+
+            </form>
+
+            <p id="reminderMessage"></p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+document.getElementById("reminderForm")
+.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    document.getElementById("reminderMessage").textContent =
+        "Settings form is ready. Automatic WhatsApp and SMS delivery will be activated after backend integration.";
+});
+</script>
+
+</body>
+</html>

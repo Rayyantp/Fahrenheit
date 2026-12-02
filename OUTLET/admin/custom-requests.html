@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cake Requests & Reminders | FAHRENHEIT</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="admin-dashboard-body">
+
+<div class="admin-layout">
+
+    <aside class="admin-sidebar">
+        <div class="admin-logo">
+            <div class="admin-logo-icon">F</div>
+            <div><h2>FAHRENHEIT</h2><span>MAIN SHOP ADMIN</span></div>
+        </div>
+
+        <div class="sidebar-section-title">MAIN MENU</div>
+        <nav class="admin-navigation">
+            <a href="admin-dashboard.html" class="admin-nav-link"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a>
+            <a href="outlets.html" class="admin-nav-link"><i class="fa-solid fa-store"></i><span>Outlet Management</span></a>
+            <a href="website-orders.html" class="admin-nav-link"><i class="fa-solid fa-cart-shopping"></i><span>Website Orders</span></a>
+            <a href="customers.html" class="admin-nav-link"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+            <a href="production.html" class="admin-nav-link"><i class="fa-solid fa-cake-candles"></i><span>Production</span></a>
+            <a href="distribution.html" class="admin-nav-link"><i class="fa-solid fa-truck-fast"></i><span>Distribution</span></a>
+            <a href="catalogue.html" class="admin-nav-link"><i class="fa-solid fa-book-open"></i><span>Cake Catalogue</span></a>
+            <a href="inventory.html" class="admin-nav-link"><i class="fa-solid fa-boxes-stacked"></i><span>Inventory</span></a>
+            <a href="custom-requests.html" class="admin-nav-link active"><i class="fa-solid fa-cake-candles"></i><span>Cake Requests & Reminders</span></a>
+
+            <div class="sidebar-section-title">BUSINESS MANAGEMENT</div>
+            <a href="staff.html" class="admin-nav-link"><i class="fa-solid fa-user-tie"></i><span>Staff Management</span></a>
+            <a href="finance.html" class="admin-nav-link"><i class="fa-solid fa-wallet"></i><span>Finance & Reports</span></a>
+            <a href="website-control.html" class="admin-nav-link"><i class="fa-solid fa-globe"></i><span>Website Control</span></a>
+            <a href="notifications.html" class="admin-nav-link"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+            <a href="settings.html" class="admin-nav-link"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-profile">
+                <div class="profile-avatar">A</div>
+                <div><strong>Main Administrator</strong><span>Central Management</span></div>
+            </div>
+            <button class="admin-logout" id="adminLogout">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <div>
+                <h1>Cake Requests & Reminders</h1>
+                <p>Manage all cake orders and upcoming preparation reminders</p>
+            </div>
+            <div class="topbar-actions">
+                <button class="notification-button" aria-label="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+                <div class="topbar-admin">
+                    <div class="profile-avatar">A</div>
+                    <div><strong>Administrator</strong><span>Main Shop</span></div>
+                </div>
+            </div>
+        </header>
+
+        <section class="admin-content">
+
+            <div class="cake-request-banner">
+                <div>
+                    <span>CENTRAL CAKE ORDER CONTROL</span>
+                    <h2>Preparation & Reminder Centre</h2>
+                    <p>Track outlet, website and direct customer cake orders in one place.</p>
+                </div>
+                <i class="fa-solid fa-cake-candles"></i>
+            </div>
+
+            <div class="reminder-info-panel">
+                <div class="reminder-info-icon"><i class="fa-solid fa-bell"></i></div>
+                <div>
+                    <h3>24-Hour Preparation Reminder</h3>
+                    <p>The system calculates the reminder time as exactly 24 hours before each order's delivery date and time.</p>
+                    <span><i class="fa-brands fa-whatsapp"></i> WhatsApp &nbsp; <i class="fa-solid fa-comment-sms"></i> SMS fallback</span>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div><h2>Order Overview</h2><p>All cake orders from every sales channel</p></div>
+                <span class="demo-label">DEMO DATA</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon red"><i class="fa-solid fa-cake-candles"></i></div>
+                    <div class="stat-info"><span>Total Cake Orders</span><h3 id="cakeTotalOrders">03</h3><small>All sources</small></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon gold"><i class="fa-solid fa-clock"></i></div>
+                    <div class="stat-info"><span>Upcoming Reminders</span><h3 id="cakeScheduledReminders">03</h3><small>Waiting for reminder time</small></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple"><i class="fa-solid fa-bell"></i></div>
+                    <div class="stat-info"><span>Reminders Due</span><h3 id="cakeDueReminders">00</h3><small>Ready for notification</small></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fa-solid fa-check-circle"></i></div>
+                    <div class="stat-info"><span>Preparation Completed</span><h3 id="cakePreparedOrders">00</h3><small>Completed orders</small></div>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div><h2>All Cake Orders</h2><p>Orders requiring preparation and delivery tracking</p></div>
+                <button class="primary-admin-button" id="addCakeOrderBtn">
+                    <i class="fa-solid fa-plus"></i> Add Cake Order
+                </button>
+            </div>
+
+            <div class="cake-order-filters">
+                <input type="search" id="cakeOrderSearch" placeholder="Search order ID, cake or customer...">
+
+                <select id="cakeSourceFilter">
+                    <option value="all">All Sources</option>
+                    <option value="outlet">Outlet Orders</option>
+                    <option value="website">Website Orders</option>
+                    <option value="direct">Direct Customer Orders</option>
+                </select>
+
+                <select id="cakeStatusFilter">
+                    <option value="all">All Preparation Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="preparing">Preparing</option>
+                    <option value="prepared">Prepared</option>
+                    <option value="delivered">Delivered</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table class="admin-table cake-order-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Order Source</th>
+                            <th>Customer / Outlet</th>
+                            <th>Cake Details</th>
+                            <th>Delivery Date & Time</th>
+                            <th>Preparation</th>
+                            <th>24-Hour Reminder</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cakeOrderTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="section-heading cake-reminder-heading">
+                <div><h2>Reminder Settings</h2><p>Configure the main shop reminder recipient</p></div>
+            </div>
+
+            <div class="reminder-settings-card">
+                <div class="reminder-setting-description">
+                    <div class="reminder-setting-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                    <div>
+                        <h3>Main Shop Notification Number</h3>
+                        <p>Reminders for all order sources will be sent to this number.</p>
+                    </div>
+                </div>
+
+                <form id="reminderSettingsForm" class="reminder-settings-form">
+                    <label for="adminReminderNumber">Admin WhatsApp / SMS Number</label>
+                    <input type="tel" id="adminReminderNumber"
+                        placeholder="Enter main shop number, e.g. +91XXXXXXXXXX"
+                        pattern="[+0-9\s-]{10,16}" required>
+
+                    <label for="reminderChannel">Preferred Reminder Channel</label>
+                    <select id="reminderChannel">
+                        <option value="whatsapp">WhatsApp first, SMS fallback</option>
+                        <option value="sms">SMS</option>
+                        <option value="both">WhatsApp and SMS</option>
+                    </select>
+
+                    <button type="submit" class="primary-admin-button">
+                        Save Reminder Settings
+                    </button>
+                </form>
+
+                <p class="modal-note">Demo only: settings are not yet stored securely. Backend integration will protect the admin number.</p>
+            </div>
+
+            <div class="admin-footer">© 2026 FAHRENHEIT Main Shop Management System</div>
+
+        </section>
+    </main>
+</div>
+
+<!-- ADD CAKE ORDER MODAL -->
+<div class="admin-modal" id="cakeOrderModal">
+    <div class="admin-modal-box cake-order-modal-box">
+
+        <div class="modal-heading">
+            <div>
+                <h2>Add Cake Order</h2>
+                <p>Register a cake order from any sales channel</p>
+            </div>
+            <button class="modal-close" id="closeCakeOrderModal" aria-label="Close">&times;</button>
+        </div>
+
+        <form id="cakeOrderForm">
+
+            <label>Order Source</label>
+            <select id="cakeOrderSource" required>
+                <option value="">Select order source</option>
+                <option value="outlet">Outlet Order</option>
+                <option value="website">Website Order</option>
+                <option value="direct">Direct Customer Order</option>
+            </select>
+
+            <label>Customer Name / Outlet Name</label>
+            <input type="text" id="cakeOrderCustomer" placeholder="Enter customer or outlet name" required>
+
+            <label>Contact Number</label>
+            <input type="tel" id="cakeOrderPhone" placeholder="Enter contact number" required>
+
+            <label>Cake Name / Type</label>
+            <input type="text" id="cakeOrderName" placeholder="Example: Chocolate Cake" required>
+
+            <label>Cake Specifications / Custom Requirements</label>
+            <textarea id="cakeOrderDetails" rows="3"
+                placeholder="Weight, flavour, design, message on cake, special instructions..." required></textarea>
+
+            <label>Quantity</label>
+            <input type="number" id="cakeOrderQuantity" min="1" value="1" required>
+
+            <label>Delivery Date</label>
+            <input type="date" id="cakeDeliveryDate" required>
+
+            <label>Delivery Time</label>
+            <input type="time" id="cakeDeliveryTime" required>
+
+            <label>Delivery Method</label>
+            <select id="cakeDeliveryMethod">
+                <option value="Pickup">Main Shop Pickup</option>
+                <option value="Delivery">Customer Delivery</option>
+                <option value="Outlet Supply">Outlet Supply</option>
+            </select>
+
+            <label>Advance Payment Status</label>
+            <select id="cakeAdvanceStatus">
+                <option value="Not Recorded">Not Recorded</option>
+                <option value="Paid">Paid</option>
+                <option value="Partially Paid">Partially Paid</option>
+                <option value="Unpaid">Unpaid</option>
+            </select>
+
+            <button type="submit" class="primary-admin-button modal-submit">
+                Add Order & Schedule Reminder
+            </button>
+        </form>
+
+        <p class="modal-note">The 24-hour reminder time is calculated automatically. Actual messages require backend integration.</p>
+    </div>
+</div>
+
+<!-- ORDER DETAILS MODAL -->
+<div class="admin-modal" id="cakeOrderDetailsModal">
+    <div class="admin-modal-box">
+        <div class="modal-heading">
+            <div><h2>Order Details</h2><p>Preparation and delivery information</p></div>
+            <button class="modal-close" id="closeCakeDetailsModal" aria-label="Close">&times;</button>
+        </div>
+        <div id="cakeOrderDetailsContent" class="cake-order-details-content"></div>
+    </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
