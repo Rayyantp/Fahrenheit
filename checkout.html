@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | FAHRENHEIT</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #F8F3EF;
+            color: #2b2020;
+        }
+
+        header {
+            background: #641E2B;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: "Playfair Display", serif;
+            font-size: 27px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: #e9b8a9;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            font-family: "Playfair Display", serif;
+            font-size: 38px;
+            color: #641E2B;
+        }
+
+        .heading p {
+            color: #777;
+            margin-top: 8px;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .panel h2 {
+            font-family: "Playfair Display", serif;
+            color: #641E2B;
+            font-size: 23px;
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #e5d9d5;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #641E2B;
+        }
+
+        .form-group textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            border: 1px solid #e5d9d5;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .payment-option input {
+            accent-color: #641E2B;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 13px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        .empty-message {
+            color: #777;
+            font-size: 14px;
+            padding: 15px 0;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            font-weight: 700;
+            font-size: 19px;
+            color: #641E2B;
+        }
+
+        .place-order {
+            width: 100%;
+            margin-top: 25px;
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            background: #641E2B;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .place-order:hover {
+            background: #8B293B;
+        }
+
+        .note {
+            font-size: 12px;
+            color: #888;
+            line-height: 1.6;
+            margin-top: 12px;
+        }
+
+        .message {
+            display: none;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            background: #f7e9e8;
+            color: #641E2B;
+            font-size: 14px;
+        }
+
+        @media(max-width: 750px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .heading h1 {
+                font-size: 30px;
+            }
+
+            .container {
+                margin-top: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">FAHRENHEIT<span>.</span></div>
+    <a href="index.html">← Continue Shopping</a>
+</header>
+
+<main class="container">
+
+    <div class="heading">
+        <h1>Secure Checkout</h1>
+        <p>Complete your details to place your cake order.</p>
+    </div>
+
+    <div id="checkoutMessage" class="message"></div>
+
+    <form id="checkoutForm">
+        <div class="checkout-layout">
+
+            <div>
+                <section class="panel">
+                    <h2>Customer Details</h2>
+
+                    <div class="form-group">
+                        <label for="customerName">Full Name *</label>
+                        <input type="text" id="customerName" required placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerPhone">Mobile Number *</label>
+                        <input type="tel" id="customerPhone" required placeholder="Enter mobile number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerEmail">Email Address</label>
+                        <input type="email" id="customerEmail" placeholder="Enter email address">
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <h2>Delivery Details</h2>
+
+                    <div class="form-group">
+                        <label for="deliveryAddress">Delivery Address *</label>
+                        <textarea id="deliveryAddress" required placeholder="House name, place, street and landmark"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="deliveryDate">Delivery Date *</label>
+                        <input type="date" id="deliveryDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="deliveryTime">Preferred Delivery Time *</label>
+                        <select id="deliveryTime" required>
+                            <option value="">Select a time</option>
+                            <option>10 AM - 12 PM</option>
+                            <option>12 PM - 2 PM</option>
+                            <option>2 PM - 4 PM</option>
+                            <option>4 PM - 6 PM</option>
+                            <option>6 PM - 8 PM</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orderNote">Order Notes (Optional)</label>
+                        <textarea id="orderNote" placeholder="Any special instructions?"></textarea>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <h2>Payment Method</h2>
+
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="COD" checked>
+                        <span>Cash on Delivery (COD)</span>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="Online">
+                        <span>Online Payment</span>
+                    </label>
+
+                    <p class="note">
+                        Online payment will be connected to a secure payment gateway in a later stage.
+                    </p>
+                </section>
+            </div>
+
+            <aside>
+                <section class="panel">
+                    <h2>Your Order</h2>
+
+                    <div id="orderItems">
+                        <p class="empty-message">Loading your shopping bag...</p>
+                    </div>
+
+                    <div class="total-row">
+                        <span>Total</span>
+                        <span id="orderTotal">₹0</span>
+                    </div>
+
+                    <button type="submit" class="place-order">
+                        Place Order
+                    </button>
+
+                    <p class="note">
+                        This is currently a frontend demonstration. Orders are not yet sent to the shop.
+                    </p>
+                </section>
+            </aside>
+
+        </div>
+    </form>
+</main>
+
+<script>
+    const cart = JSON.parse(localStorage.getItem("fahrenheitCart") || "[]");
+
+    const orderItems = document.getElementById("orderItems");
+    const orderTotal = document.getElementById("orderTotal");
+
+    function displayOrder() {
+        orderItems.innerHTML = "";
+
+        let total = 0;
+
+        if (cart.length === 0) {
+            orderItems.innerHTML =
+                '<p class="empty-message">Your shopping bag is empty. Please add cakes first.</p>';
+            orderTotal.textContent = "₹0";
+            return;
+        }
+
+        cart.forEach(item => {
+            const price = Number(item.price) || 0;
+            const quantity = Number(item.quantity) || 1;
+            const subtotal = price * quantity;
+
+            total += subtotal;
+
+            const row = document.createElement("div");
+            row.className = "order-item";
+
+            const name = document.createElement("span");
+            name.textContent = `${item.name} × ${quantity}`;
+
+            const amount = document.createElement("strong");
+            amount.textContent = "₹" + subtotal.toLocaleString("en-IN");
+
+            row.append(name, amount);
+            orderItems.appendChild(row);
+        });
+
+        orderTotal.textContent = "₹" + total.toLocaleString("en-IN");
+    }
+
+    displayOrder();
+
+    const deliveryDate = document.getElementById("deliveryDate");
+    const today = new Date();
+    const localToday = new Date(
+        today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().split("T")[0];
+
+    deliveryDate.min = localToday;
+
+    document.getElementById("checkoutForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const message = document.getElementById("checkoutMessage");
+
+        if (cart.length === 0) {
+            message.textContent = "Your shopping bag is empty. Please add a cake before checkout.";
+            message.style.display = "block";
+            return;
+        }
+
+        const payment = document.querySelector('input[name="paymentMethod"]:checked');
+
+        if (payment.value === "Online") {
+            message.textContent = "Online payment is not connected yet. Please choose Cash on Delivery for this demo.";
+            message.style.display = "block";
+            return;
+        }
+
+        message.textContent = "Checkout form validated! The order is not yet submitted to FAHRENHEIT because the backend is not connected.";
+        message.style.display = "block";
+        message.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+</script>
+
+</body>
+</html>

@@ -1975,3 +1975,492 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+/* ==========================================
+   FAHRENHEIT WEBSITE CUSTOM POPUP
+========================================== */
+
+.fh-popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 15, 15, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 99999;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.25s ease;
+}
+
+.fh-popup-overlay.fh-popup-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.fh-popup-box {
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+    padding: 35px 28px 28px;
+    background: #fff;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,.2);
+    transform: translateY(20px) scale(.96);
+    transition: .25s ease;
+}
+
+.fh-popup-visible .fh-popup-box {
+    transform: translateY(0) scale(1);
+}
+
+.fh-popup-close {
+    position: absolute;
+    top: 12px;
+    right: 17px;
+    border: none;
+    background: transparent;
+    color: #718096;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.fh-popup-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: bold;
+    background: #f5e8e8;
+    color: #9f2538;
+}
+
+.fh-popup-box h2 {
+    font-size: 22px;
+    color: #641E2B;
+    margin-bottom: 12px;
+}
+
+.fh-popup-box p {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.fh-popup-button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #641E2B;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.fh-popup-button:hover {
+    background: #C6283D;
+}
+
+.fh-success .fh-popup-icon {
+    background: #e3f5ea;
+    color: #23834b;
+}
+
+.fh-error .fh-popup-icon {
+    background: #fce8e8;
+    color: #d33b3b;
+}
+
+.fh-warning .fh-popup-icon {
+    background: #fff3d8;
+    color: #b7791f;
+}
+
+.fh-info .fh-popup-icon {
+    background: #f5e8e8;
+    color: #641E2B;
+}
+
+@media(max-width: 480px) {
+    .fh-popup-box {
+        padding: 32px 20px 22px;
+    }
+}
+/* FAHRENHEIT ACCOUNT ICON */
+
+.account-button {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #641E2B;
+    border-radius: 50%;
+    background: transparent;
+    color: #641E2B;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.account-button:hover {
+    background: #641E2B;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   FAHRENHEIT ACCOUNT WINDOW
+========================================== */
+
+#fhAccountWindow {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background: rgba(20, 12, 14, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.fh-account-card {
+    width: 100%;
+    max-width: 430px;
+    background: #F8F3EF;
+    padding: 38px 30px;
+    border-radius: 12px;
+    position: relative;
+    text-align: center;
+    animation: fhAccountAppear 0.3s ease;
+}
+
+@keyframes fhAccountAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fh-account-close {
+    position: absolute;
+    top: 12px;
+    right: 17px;
+    border: none;
+    background: none;
+    color: #641E2B;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.fh-account-logo {
+    color: #641E2B;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.fh-account-logo span {
+    color: #B58A68;
+}
+
+.fh-account-card h2 {
+    color: #641E2B;
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.fh-account-card > p {
+    color: #75676A;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.fh-account-choice {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 17px;
+    margin-bottom: 12px;
+    background: #ffffff;
+    border: 1px solid #e8dcd7;
+    border-radius: 8px;
+    text-align: left;
+    cursor: pointer;
+    color: #641E2B;
+    transition: 0.25s ease;
+}
+
+.fh-account-choice:hover {
+    border-color: #641E2B;
+    transform: translateY(-2px);
+}
+
+.fh-account-icon {
+    font-size: 25px;
+}
+
+.fh-account-choice strong {
+    display: block;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.fh-account-choice small {
+    display: block;
+    color: #827477;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.fh-account-arrow {
+    margin-left: auto;
+    font-size: 21px;
+}
+
+.fh-account-footer {
+    margin-top: 22px;
+    color: #9b8988;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 480px) {
+    .fh-account-card {
+        padding: 35px 20px;
+    }
+}
+
+/* ==========================================
+   FAHRENHEIT CUSTOMER LOGIN & REGISTER
+========================================== */
+
+#fhCustomerAuth {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(20, 10, 12, 0.72);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.fh-auth-card {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    background: #F8F3EF;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    animation: fhAuthShow 0.3s ease;
+}
+
+@keyframes fhAuthShow {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fh-auth-close {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    border: none;
+    background: transparent;
+    color: #641E2B;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.fh-auth-logo {
+    text-align: center;
+    color: #641E2B;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.fh-auth-logo span {
+    color: #B88A58;
+}
+
+.fh-auth-card h2 {
+    text-align: center;
+    color: #641E2B;
+    margin-bottom: 8px;
+}
+
+.fh-auth-card > p {
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.fh-auth-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.fh-auth-tabs button {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #641E2B;
+    background: transparent;
+    color: #641E2B;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.fh-auth-tabs button.active {
+    background: #641E2B;
+    color: white;
+}
+
+.fh-auth-field {
+    margin-bottom: 15px;
+}
+
+.fh-auth-field label {
+    display: block;
+    color: #641E2B;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.fh-auth-field input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ded3ce;
+    border-radius: 8px;
+    background: white;
+    color: #222;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.fh-auth-field input:focus {
+    border-color: #641E2B;
+    box-shadow: 0 0 0 3px rgba(100, 30, 43, 0.08);
+}
+
+.fh-auth-submit {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #641E2B;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.fh-auth-submit:hover {
+    background: #8B293B;
+}
+
+.fh-auth-footer {
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+/* =====================================
+   FAHRENHEIT FLOATING SHOPPING BAG
+===================================== */
+
+.floating-cart-button {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 9999;
+
+    display: none;
+    align-items: center;
+    gap: 10px;
+
+    padding: 14px 20px;
+    border: none;
+    border-radius: 50px;
+
+    background: #641E2B;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.22);
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.floating-cart-button.show {
+    display: flex;
+}
+
+.floating-cart-button:hover {
+    background: #8B293B;
+    transform: translateY(-4px);
+}
+
+.floating-cart-icon {
+    font-size: 20px;
+}
+
+#floatingCartCount {
+    min-width: 23px;
+    height: 23px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #ffffff;
+    color: #641E2B;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .floating-cart-button {
+        right: 15px;
+        bottom: 18px;
+        padding: 12px 16px;
+    }
+}
