@@ -1,4 +1,11 @@
-
+// ADMIN PANEL CUSTOM POPUP
+function adminPopup(message, type = "info", title = "") {
+    if (typeof window.showPopup === "function") {
+        window.showPopup(message, type, title);
+    } else {
+        console.error("Admin popup is not connected. Check ../js/popup.js.");
+    }
+}
 // =================================
 // FAHRENHEIT CENTRAL ADMIN
 // LOGIN INTERFACE
@@ -32,7 +39,7 @@ const logoutButton = document.getElementById("adminLogout");
 
 if (logoutButton) {
     logoutButton.addEventListener("click", function () {
-        alert("Secure logout will be connected after backend integration.");
+        adminPopup("Secure logout will be connected after backend integration.");
     });
 }
 
@@ -116,7 +123,7 @@ if (outletForm && outletGrid) {
         outletForm.reset();
         outletModal.classList.remove("show");
 
-        alert("Outlet added to this demo page. It will not be saved permanently until backend integration.");
+        adminPopup("Outlet added to this demo page. It will not be saved permanently until backend integration.");
     });
 }
 
@@ -193,7 +200,7 @@ if (productionForm && productionTableBody) {
         const time = document.getElementById("productionTime").value;
 
         if (!cake || !Number.isInteger(quantity) || quantity < 1 || !destination || !time) {
-            alert("Please enter valid production details.");
+            adminPopup("Please enter valid production details.");
             return;
         }
 
@@ -227,7 +234,7 @@ if (productionForm && productionTableBody) {
         productionForm.reset();
         productionModal.classList.remove("show");
 
-        alert("Production batch added to this demo page.");
+        adminPopup("Production batch added to this demo page.");
         updateProductionSummary();
     });
 }
@@ -371,7 +378,7 @@ if (dispatchForm && dispatchTableBody) {
 
         if (!outlet || !cake || !Number.isInteger(quantity) || quantity < 1 ||
             !staff || !date || !time) {
-            alert("Please complete all dispatch details.");
+            adminPopup("Please complete all dispatch details.");
             return;
         }
 
@@ -407,7 +414,7 @@ if (dispatchForm && dispatchTableBody) {
         dispatchModal.classList.remove("show");
 
         updateDispatchSummary();
-        alert("Dispatch created in this demo page.");
+        adminPopup("Dispatch created in this demo page.");
     });
 }
 
@@ -632,7 +639,7 @@ if (customerForm && customerTableBody) {
             total.textContent = customerTableBody.rows.length;
         }
 
-        alert("Customer added to the demo directory.");
+        adminPopup("Customer added to the demo directory.");
     });
 }
 
@@ -751,7 +758,7 @@ if (productForm && catalogueGrid) {
         const imageFile = document.getElementById("productImage").files[0];
 
         if (!name || !category || !Number.isFinite(price) || price <= 0 || !description) {
-            alert("Please enter valid product information.");
+            adminPopup("Please enter valid product information.");
             return;
         }
 
@@ -807,7 +814,7 @@ if (productForm && catalogueGrid) {
         productModal.classList.remove("show");
 
         updateCatalogueSummary();
-        alert("Product saved in the demo catalogue.");
+        adminPopup("Product saved in the demo catalogue.");
     });
 }
 
@@ -1142,7 +1149,7 @@ if (cakeOrderForm) {
         const delivery = new Date(`${deliveryDate}T${deliveryTime}`);
 
         if (Number.isNaN(delivery.getTime()) || delivery <= new Date()) {
-            alert("Please select a future delivery date and time.");
+            adminPopup("Please select a future delivery date and time.");
             return;
         }
 
@@ -1163,7 +1170,7 @@ if (cakeOrderForm) {
 
         if (!order.source || !order.customer || !order.phone ||
             !order.cake || !order.details || order.quantity < 1) {
-            alert("Please complete all required order details.");
+            adminPopup("Please complete all required order details.");
             return;
         }
 
@@ -1174,7 +1181,7 @@ if (cakeOrderForm) {
 
         renderCakeOrders();
 
-        alert(
+        adminPopup(
             "Cake order added. Its reminder is scheduled for " +
             formatCakeDateTime(calculateCakeReminder(order.delivery)) +
             ". Actual messaging will be connected through the backend."
@@ -1271,11 +1278,11 @@ if (reminderSettingsForm) {
         const number = document.getElementById("adminReminderNumber").value.trim();
 
         if (!number) {
-            alert("Enter the main shop admin number.");
+            adminPopup("Enter the main shop admin number.");
             return;
         }
 
-        alert("Reminder settings accepted for this demo. Secure saving and message delivery will be connected through PHP.");
+        adminPopup("Reminder settings accepted for this demo. Secure saving and message delivery will be connected through PHP.");
     });
 }
 
@@ -1466,7 +1473,7 @@ if (materialForm) {
         const cost = Number(document.getElementById("materialCost").value);
 
         if (!name || !category || quantity < 0 || reorder < 0 || cost < 0) {
-            alert("Please enter valid material information.");
+            adminPopup("Please enter valid material information.");
             return;
         }
 
@@ -1492,7 +1499,7 @@ if (materialForm) {
 
         renderInventory();
 
-        alert("Inventory material saved successfully in this demo.");
+        adminPopup("Inventory material saved successfully in this demo.");
     });
 }
 
@@ -1535,7 +1542,7 @@ if (inventoryTableBody) {
             const added = Number(amount);
 
             if (!Number.isFinite(added) || added <= 0) {
-                alert("Enter a valid quantity greater than zero.");
+                adminPopup("Enter a valid quantity greater than zero.");
                 return;
             }
 
@@ -1543,7 +1550,7 @@ if (inventoryTableBody) {
 
             renderInventory();
 
-            alert("Stock quantity updated successfully.");
+            adminPopup("Stock quantity updated successfully.");
         }
     });
 }
@@ -1757,7 +1764,7 @@ if (staffForm) {
         if (!staffData.name || !staffData.phone ||
             !staffData.role || !staffData.location ||
             !staffData.joining) {
-            alert("Please complete all required fields.");
+            adminPopup("Please complete all required fields.");
             return;
         }
 
@@ -1775,7 +1782,7 @@ if (staffForm) {
         staffModal.classList.remove("show");
         renderStaffRecords();
 
-        alert("Employee information saved in this demo.");
+        adminPopup("Employee information saved in this demo.");
     });
 }
 
@@ -2309,7 +2316,7 @@ if (staffTableBody) {
         const payment = document.getElementById("expensePayment").value;
 
         if (!category || !description || amount <= 0 || !date || !payment) {
-            alert("Please complete all expense details correctly.");
+            adminPopup("Please complete all expense details correctly.");
             return;
         }
 
@@ -2326,7 +2333,7 @@ if (staffTableBody) {
         financeCloseModal();
         financeRefreshAll();
 
-        alert("Expense added successfully to this demo session.");
+        adminPopup("Expense added successfully to this demo session.");
     });
 
     // Filters
@@ -2412,7 +2419,7 @@ if (staffTableBody) {
         if (!file) return;
 
         if (!file.type.startsWith("image/")) {
-            alert("Please select a valid image.");
+            adminPopup("Please select a valid image.");
             bannerImage.value = "";
             return;
         }
@@ -2434,7 +2441,7 @@ if (staffTableBody) {
 
         updateWebsiteBannerPreview();
 
-        alert(
+        adminPopup(
             "Homepage banner settings updated in this demo. " +
             "The public website will be connected later."
         );
@@ -2466,11 +2473,11 @@ if (staffTableBody) {
             .map(item => item.value);
 
         if (selectedCakes.length === 0) {
-            alert("Please select at least one featured cake.");
+            adminPopup("Please select at least one featured cake.");
             return;
         }
 
-        alert(
+        adminPopup(
             "Featured cakes selected:\n\n" +
             selectedCakes.join("\n") +
             "\n\nThese selections are currently demo-only."
@@ -2513,13 +2520,13 @@ if (staffTableBody) {
             announcementEnabled.value === "enabled" &&
             !announcementInput.value.trim()
         ) {
-            alert("Enter an announcement message or disable the announcement.");
+            adminPopup("Enter an announcement message or disable the announcement.");
             return;
         }
 
         updateAnnouncementPreview();
 
-        alert(
+        adminPopup(
             "Announcement settings updated in this demo. " +
             "The customer website is not connected yet."
         );
@@ -2539,11 +2546,11 @@ if (staffTableBody) {
         const hours = document.getElementById("websiteHours").value.trim();
 
         if (!phone && !email && !delivery && !hours) {
-            alert("Please enter at least one website information field.");
+            adminPopup("Please enter at least one website information field.");
             return;
         }
 
-        alert(
+        adminPopup(
             "Website contact and delivery information updated in this demo."
         );
     });
@@ -2616,7 +2623,7 @@ if (staffTableBody) {
         if (!file) return;
 
         if (!file.type.startsWith("image/")) {
-            alert("Please select a valid image file.");
+            adminPopup("Please select a valid image file.");
             productImageInput.value = "";
             return;
         }
@@ -2643,17 +2650,17 @@ if (staffTableBody) {
         const published = document.getElementById("publishNewProduct").checked;
 
         if (!name || !category || price <= 0 || !description || !imageFile) {
-            alert("Please complete all product details.");
+            adminPopup("Please complete all product details.");
             return;
         }
 
         if (!imageFile.type.startsWith("image/")) {
-            alert("Please select a valid product image.");
+            adminPopup("Please select a valid product image.");
             return;
         }
 
         if (published && availability !== "Available") {
-            alert("An unavailable product cannot be published. Change its availability first.");
+            adminPopup("An unavailable product cannot be published. Change its availability first.");
             return;
         }
 
@@ -2680,7 +2687,7 @@ if (staffTableBody) {
             websitePreviewURL = null;
         }
 
-        alert(
+        adminPopup(
             published
                 ? "Product added to the website-control demo and marked visible."
                 : "Product added to the demo but kept hidden from the website."

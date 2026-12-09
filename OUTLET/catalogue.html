@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cake Catalogue | FAHRENHEIT</title>
+    <link rel="stylesheet" href="css/outlet.css">
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            FAHRENHEIT
+            <span>OUTLET PORTAL</span>
+        </div>
+
+        <div class="sidebar-menu">
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="dashboard.html" class="menu-link">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="order.html" class="menu-link">
+                <span>🛒</span> Place Order
+            </a>
+
+            <a href="catalogue.html" class="menu-link active">
+                <span>🎂</span> Cake Catalogue
+            </a>
+
+            <a href="my-orders.html" class="menu-link">
+                <span>📦</span> My Orders
+            </a>
+
+            <a href="custom-request.html" class="menu-link">
+                <span>🎨</span> Custom Cake Request
+            </a>
+
+            <p class="menu-heading">ACCOUNTS</p>
+
+            <a href="daily-bills.html" class="menu-link">
+                <span>🧾</span> Daily Bills
+            </a>
+
+            <a href="payments.html" class="menu-link">
+                <span>💳</span> Payments
+            </a>
+
+            <a href="account-ledger.html" class="menu-link">
+                <span>📊</span> Account Ledger
+            </a>
+
+            <p class="menu-heading">OTHER</p>
+
+            <a href="delivery-tracking.html" class="menu-link">
+                <span>🚚</span> Delivery Tracking
+            </a>
+
+            <a href="settings.html" class="menu-link">
+                <span>⚙</span> Settings
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <a href="login.html" class="logout-link">↪ Logout</a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+            <div>
+                <h2>Cake Catalogue</h2>
+                <p>Explore FAHRENHEIT's available cake collection</p>
+            </div>
+
+            <div class="profile-area">
+                <div class="profile-avatar">O</div>
+                <div>
+                    <strong>Outlet Manager</strong>
+                    <small>Outlet Account</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+
+            <div class="welcome-banner">
+                <div>
+                    <h2>Discover Our Cake Collection</h2>
+                    <p>Browse our cakes, check prices and explore available varieties.</p>
+                </div>
+            </div>
+
+            <!-- SEARCH AND FILTER -->
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin:25px 0;">
+                <input
+                    type="search"
+                    id="catalogueSearch"
+                    placeholder="Search cakes..."
+                    style="padding:12px;border:1px solid #ddd;border-radius:8px;flex:1;min-width:200px;"
+                >
+
+                <select
+                    id="catalogueCategory"
+                    style="padding:12px;border:1px solid #ddd;border-radius:8px;min-width:170px;"
+                >
+                    <option value="all">All Categories</option>
+                    <option value="chocolate">Chocolate</option>
+                    <option value="fruit">Fruit</option>
+                    <option value="classic">Classic</option>
+                </select>
+            </div>
+
+            <!-- CAKE COLLECTION -->
+            <div id="catalogueGrid"
+                 style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;">
+
+                <article class="stat-card catalogue-card" data-category="chocolate">
+                    <img src="images/chocolate-cake.jpg.jpeg"
+                         alt="Chocolate Cake"
+                         style="width:100%;height:190px;object-fit:cover;border-radius:10px;">
+                    <h3>Chocolate Cake</h3>
+                    <p>Rich chocolate flavour with smooth cream.</p>
+                    <h3>₹1,200</h3>
+                    <span class="status confirmed">Available</span>
+                </article>
+
+                <article class="stat-card catalogue-card" data-category="classic">
+                    <img src="images/black-forest.jpg.jpeg"
+                         alt="Black Forest Cake"
+                         style="width:100%;height:190px;object-fit:cover;border-radius:10px;">
+                    <h3>Black Forest Cake</h3>
+                    <p>Classic chocolate cake with cream and cherries.</p>
+                    <h3>₹1,000</h3>
+                    <span class="status confirmed">Available</span>
+                </article>
+
+                <article class="stat-card catalogue-card" data-category="classic">
+                    <img src="images/vanilla-cake.jpg.jpeg"
+                         alt="Vanilla Cake"
+                         style="width:100%;height:190px;object-fit:cover;border-radius:10px;">
+                    <h3>Vanilla Cake</h3>
+                    <p>Soft vanilla sponge with delicious cream.</p>
+                    <h3>₹900</h3>
+                    <span class="status confirmed">Available</span>
+                </article>
+
+                <article class="stat-card catalogue-card" data-category="chocolate">
+                    <img src="images/red-velvet.jpg.jpeg"
+                         alt="Red Velvet Cake"
+                         style="width:100%;height:190px;object-fit:cover;border-radius:10px;">
+                    <h3>Red Velvet Cake</h3>
+                    <p>Red velvet sponge with creamy frosting.</p>
+                    <h3>₹1,400</h3>
+                    <span class="status confirmed">Available</span>
+                </article>
+
+            </div>
+
+            <p id="catalogueEmpty" style="display:none;text-align:center;padding:30px;">
+                No cakes found.
+            </p>
+
+            <footer class="dashboard-footer">
+                © 2026 FAHRENHEIT. All Rights Reserved.
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<script>
+const catalogueSearch = document.getElementById("catalogueSearch");
+const catalogueCategory = document.getElementById("catalogueCategory");
+const catalogueCards = document.querySelectorAll(".catalogue-card");
+const catalogueEmpty = document.getElementById("catalogueEmpty");
+
+function filterCatalogue() {
+    const search = catalogueSearch.value.toLowerCase();
+    const category = catalogueCategory.value;
+    let visible = 0;
+
+    catalogueCards.forEach(card => {
+        const name = card.querySelector("h3").textContent.toLowerCase();
+        const matchesName = name.includes(search);
+        const matchesCategory =
+            category === "all" || card.dataset.category === category;
+
+        card.style.display = matchesName && matchesCategory ? "" : "none";
+
+        if (matchesName && matchesCategory) visible++;
+    });
+
+    catalogueEmpty.style.display = visible === 0 ? "block" : "none";
+}
+
+catalogueSearch.addEventListener("input", filterCatalogue);
+catalogueCategory.addEventListener("change", filterCatalogue);
+</script>
+
+</body>
+</html>

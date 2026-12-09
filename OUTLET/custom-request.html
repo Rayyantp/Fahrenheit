@@ -2,71 +2,405 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Custom Cake Request | FAHRENHEIT</title>
-    <link rel="stylesheet" href="css/outlet.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Custom Cake Request | FAHRENHEIT</title>
+
+<link rel="stylesheet" href="css/outlet.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #F4F7FC;
+    color: #26354D;
+}
+
+/* HEADER */
+.custom-header {
+    background: #173B70;
+    color: #fff;
+    padding: 22px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 3px 12px rgba(20, 48, 90, 0.12);
+}
+
+.brand h2 {
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+.brand p {
+    font-size: 11px;
+    margin-top: 5px;
+    color: #DCE7F7;
+    letter-spacing: 1px;
+}
+
+.back-dashboard-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 11px 17px;
+    border: 1px solid #DCE7F7;
+    border-radius: 7px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.back-dashboard-link:hover {
+    background: #fff;
+    color: #173B70;
+}
+
+/* PAGE INTRO */
+.page-intro {
+    text-align: center;
+    padding: 50px 20px 30px;
+}
+
+.page-tag {
+    display: inline-block;
+    padding: 7px 15px;
+    background: #E5EEFC;
+    color: #2860A5;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.page-intro h1 {
+    color: #173B70;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.page-intro p {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* FORM CONTAINER */
+.form-container {
+    width: 92%;
+    max-width: 850px;
+    margin: 0 auto 55px;
+}
+
+.form-card {
+    background: #fff;
+    padding: 35px;
+    border-radius: 14px;
+    border: 1px solid #E2E9F3;
+    box-shadow: 0 8px 30px rgba(30, 65, 110, 0.07);
+}
+
+.form-heading {
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #E7EDF5;
+}
+
+.form-heading h2 {
+    color: #173B70;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.form-heading p {
+    color: #718096;
+    font-size: 13px;
+}
+
+/* FORM FIELDS */
+.form-field {
+    margin-bottom: 23px;
+}
+
+.form-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #344563;
+    margin-bottom: 9px;
+}
+
+.form-field input:not([type="file"]),
+.form-field textarea,
+.form-field select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #D9E2EF;
+    border-radius: 8px;
+    background: #FBFCFE;
+    color: #26354D;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: .2s;
+}
+
+.form-field textarea {
+    min-height: 105px;
+    resize: vertical;
+}
+
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+    border-color: #3478C7;
+    box-shadow: 0 0 0 3px rgba(52, 120, 199, .10);
+}
+
+.form-field input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    background: #F7FAFE;
+    border: 1px dashed #B8CBE3;
+    border-radius: 8px;
+}
+
+/* GRID */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* VOICE RECORDING */
+.voice-box {
+    padding: 20px;
+    background: #F4F8FE;
+    border: 1px solid #DFE9F7;
+    border-radius: 10px;
+}
+
+.voice-box p {
+    font-size: 13px;
+    color: #718096;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.voice-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.voice-buttons button {
+    border: none;
+    border-radius: 7px;
+    padding: 12px 18px;
+    background: #2866AE;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.voice-buttons button:hover:not(:disabled) {
+    background: #173B70;
+}
+
+.voice-buttons button:last-child {
+    background: #64748B;
+}
+
+.voice-buttons button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+#recordingStatus {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #64748B;
+}
+
+#voicePlayback {
+    display: none;
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* SUBMIT */
+.submit-button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #2866AE;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.submit-button:hover {
+    background: #173B70;
+    box-shadow: 0 5px 14px rgba(23, 59, 112, .16);
+}
+
+/* FOOTER */
+.custom-footer {
+    text-align: center;
+    padding: 22px;
+    color: #8290A5;
+    font-size: 12px;
+}
+
+/* MOBILE */
+@media(max-width: 650px) {
+    .custom-header {
+        padding: 18px 5%;
+        gap: 12px;
+    }
+
+    .brand h2 {
+        font-size: 20px;
+    }
+
+    .back-dashboard-link {
+        padding: 9px 11px;
+        font-size: 11px;
+    }
+
+    .page-intro h1 {
+        font-size: 26px;
+    }
+
+    .form-card {
+        padding: 22px 17px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .voice-buttons {
+        flex-direction: column;
+    }
+
+    .voice-buttons button {
+        width: 100%;
+    }
+}
+</style>
 </head>
+
 <body>
 
-<main class="order-page">
+<!-- HEADER -->
+<header class="custom-header">
 
-    <header class="order-header">
-        <div>
-            <h2>FAHRENHEIT</h2>
-            <p>Outlet Ordering Portal</p>
+    <div class="brand">
+        <h2>FAHRENHEIT</h2>
+        <p>OUTLET ORDERING PORTAL</p>
+    </div>
+
+    <a href="dashboard.html" class="back-dashboard-link">
+        ← Back to Dashboard
+    </a>
+
+</header>
+
+<!-- INTRODUCTION -->
+<section class="page-intro">
+
+    <span class="page-tag">PERSONALISED CAKE SERVICE</span>
+
+    <h1>Custom Cake Request</h1>
+
+    <p>
+        Have a special cake idea? Share your requirements
+        with the FAHRENHEIT production team.
+    </p>
+
+</section>
+
+<!-- REQUEST FORM -->
+<main class="form-container">
+
+    <section class="form-card">
+
+        <div class="form-heading">
+            <h2>Cake Request Details</h2>
+            <p>Please provide the details of your customised cake.</p>
         </div>
-        <a href="dashboard.html">Back to Dashboard</a>
-    </header>
 
-    <section class="order-content">
+        <form id="customCakeForm">
 
-        <div class="order-heading">
-            <h1>Custom Cake Request</h1>
-            <p>Request a special cake for your outlet.</p>
-        </div>
+            <div class="form-field">
+                <label for="cakeName">Cake Name *</label>
+                <input type="text" id="cakeName"
+                    placeholder="Enter cake name" required>
+            </div>
 
-        <div class="cart-section">
+            <div class="form-field">
+                <label for="cakeDescription">Cake Description *</label>
+                <textarea id="cakeDescription"
+                    placeholder="Describe the cake design, flavour and decoration"
+                    required></textarea>
+            </div>
 
-            <form id="customCakeForm">
+            <div class="form-field">
+                <label>Voice Description (Optional)</label>
 
-                <div class="settings-field">
-                    <label>Cake Name</label>
-                    <input type="text" placeholder="Enter cake name" required>
+                <div class="voice-box">
+
+                    <p>
+                        Record your voice to explain the cake design
+                        and special requirements.
+                    </p>
+
+                    <div class="voice-buttons">
+
+                        <button type="button" id="startRecording">
+                            🎙 Start Recording
+                        </button>
+
+                        <button type="button" id="stopRecording" disabled>
+                            ⏹ Stop Recording
+                        </button>
+
+                    </div>
+
+                    <audio id="voicePlayback" controls></audio>
+
+                    <p id="recordingStatus">No recording yet.</p>
+
                 </div>
+            </div>
 
-                <div class="settings-field">
-                    <label>Cake Description</label>
-                    <textarea rows="3" placeholder="Describe the cake design and requirements" required></textarea>
-                </div>
+            <div class="form-field">
+                <label for="referenceImage">Reference Image (Optional)</label>
+                <input type="file" id="referenceImage" accept="image/*">
+            </div>
 
-                 <div class="settings-field">
-                 <label>Voice Description (Optional)</label>
+            <div class="form-grid">
 
-                <p>Record your voice to explain the cake design and special requirements.</p>
+                <div class="form-field">
+                    <label for="cakeSize">Cake Size *</label>
 
-                   <button type="button" id="startRecording">
-                   🎙 Start Recording
-                </button>
-
-                   <button type="button" id="stopRecording" disabled>
-                    ⏹ Stop Recording
-                 </button>
-
-                 <audio id="voicePlayback" controls style="display:none; margin-top:15px; width:100%;"></audio>
-
-                     <p id="recordingStatus">No recording yet.</p>
-                </div>
-
-
-                <div class="settings-field">
-                    <label>Reference Image</label>
-                    <input type="file" accept="image/*">
-                </div>
-
-                <div class="settings-field">
-                    <label>Cake Size</label>
-                    <select required>
+                    <select id="cakeSize" required>
                         <option value="">Select size</option>
                         <option>½ KG</option>
                         <option>1 KG</option>
@@ -76,36 +410,48 @@
                     </select>
                 </div>
 
-                <div class="settings-field">
-                    <label>Quantity</label>
-                    <input type="number" min="1" value="1" required>
+                <div class="form-field">
+                    <label for="cakeQuantity">Quantity *</label>
+
+                    <input type="number" id="cakeQuantity"
+                        min="1" value="1" required>
                 </div>
 
-                <div class="settings-field">
-                    <label>Required Delivery Date</label>
-                    <input type="date" required>
-                </div>
+            </div>
 
-                <div class="settings-field">
-                    <label>Additional Instructions</label>
-                    <textarea rows="3" placeholder="Any additional requirements"></textarea>
-                </div>
+            <div class="form-field">
+                <label for="deliveryDate">Required Delivery Date *</label>
 
-                <button type="submit" class="add-to-order">
-                    Submit Custom Request
-                </button>
+                <input type="date" id="deliveryDate" required>
+            </div>
 
-            </form>
+            <div class="form-field">
+                <label for="additionalInstructions">
+                    Additional Instructions
+                </label>
 
-        </div>
+                <textarea id="additionalInstructions"
+                    placeholder="Write any additional requirements"></textarea>
+            </div>
+
+            <button type="submit" class="submit-button">
+                Submit Custom Cake Request →
+            </button>
+
+        </form>
 
     </section>
 
 </main>
 
+<footer class="custom-footer">
+    © 2026 FAHRENHEIT. All Rights Reserved.
+</footer>
+
 <script>
 let mediaRecorder;
 let audioChunks = [];
+let currentStream = null;
 
 const startBtn = document.getElementById("startRecording");
 const stopBtn = document.getElementById("stopRecording");
@@ -114,11 +460,11 @@ const statusText = document.getElementById("recordingStatus");
 
 startBtn.addEventListener("click", async function() {
     try {
-        const stream = await navigator.mediaDevices.getUserMedia({
+        currentStream = await navigator.mediaDevices.getUserMedia({
             audio: true
         });
 
-        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder = new MediaRecorder(currentStream);
         audioChunks = [];
 
         mediaRecorder.ondataavailable = function(event) {
@@ -134,20 +480,26 @@ startBtn.addEventListener("click", async function() {
 
             playback.src = URL.createObjectURL(audioBlob);
             playback.style.display = "block";
-            statusText.textContent = "Recording completed. You can listen below.";
 
-            stream.getTracks().forEach(track => track.stop());
+            statusText.textContent =
+                "Recording completed. Listen to your recording below.";
+
+            if (currentStream) {
+                currentStream.getTracks().forEach(track => track.stop());
+                currentStream = null;
+            }
         };
 
         mediaRecorder.start();
 
         startBtn.disabled = true;
         stopBtn.disabled = false;
+
         statusText.textContent = "Recording in progress...";
 
-    } catch (error) {
+    } catch(error) {
         statusText.textContent =
-            "Microphone permission is unavailable. Please allow microphone access.";
+            "Microphone unavailable. Please allow microphone access.";
     }
 });
 
@@ -162,7 +514,12 @@ stopBtn.addEventListener("click", function() {
 document.getElementById("customCakeForm")
 .addEventListener("submit", function(event) {
     event.preventDefault();
-    alert("Custom request form is ready. Backend submission will be added later.");
+
+    alert(
+        "Custom request form is ready. Database submission will be connected later."
+    );
 });
 </script>
 
+</body>
+</html>

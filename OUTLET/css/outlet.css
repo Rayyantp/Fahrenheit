@@ -1,8 +1,10 @@
 
-/* ==========================
+/* ==================================================
    FAHRENHEIT OUTLET PORTAL
-   MIDNIGHT NAVY + BLUE
-========================== */
+   MIDNIGHT NAVY + BLUE — COMPLETE STYLESHEET
+================================================== */
+
+/* ---------- GLOBAL COLOURS ---------- */
 
 :root {
     --navy: #111827;
@@ -14,6 +16,7 @@
     --text: #172033;
     --muted: #64748b;
     --border: #e2e8f0;
+    --light-blue: #eff6ff;
 }
 
 * {
@@ -23,18 +26,72 @@
 }
 
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', Arial, sans-serif;
     background: var(--background);
     color: var(--text);
 }
+
+/* ---------- COMMON BUTTONS ---------- */
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    font-family: inherit;
+}
+
+a {
+    transition: 0.2s ease;
+}
+
+/* ALL BACK TO DASHBOARD BUTTONS */
+
+.back-dashboard-link,
+.back-link,
+.back-to-dashboard {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: fit-content;
+    padding: 11px 18px;
+    margin: 15px 0;
+
+    background: var(--blue) !important;
+    color: var(--white) !important;
+
+    border: 1px solid var(--blue) !important;
+    border-radius: 8px;
+
+    text-decoration: none !important;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.back-dashboard-link:hover,
+.back-link:hover,
+.back-to-dashboard:hover {
+    background: var(--blue-hover) !important;
+    border-color: var(--blue-hover) !important;
+    color: var(--white) !important;
+
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.20);
+}
+
+/* ---------- LOGIN PAGE ---------- */
 
 .page-wrapper {
     display: grid;
     grid-template-columns: 1.05fr 0.95fr;
     min-height: 100vh;
 }
-
-/* LEFT SECTION */
 
 .brand-section {
     background:
@@ -137,8 +194,6 @@ body {
     margin-top: 60px;
 }
 
-/* RIGHT SECTION */
-
 .login-section {
     display: flex;
     justify-content: center;
@@ -185,7 +240,7 @@ body {
     line-height: 1.6;
 }
 
-/* INPUTS */
+/* LOGIN INPUTS */
 
 .form-group {
     margin-bottom: 25px;
@@ -233,8 +288,6 @@ body {
     font-weight: 600;
 }
 
-/* REMEMBER */
-
 .remember-section {
     margin: 5px 0 28px;
 }
@@ -251,7 +304,7 @@ body {
     accent-color: var(--blue);
 }
 
-/* BUTTON */
+/* LOGIN BUTTON */
 
 .login-button {
     width: 100%;
@@ -277,8 +330,6 @@ body {
     font-size: 19px;
 }
 
-/* DIVIDER */
-
 .divider {
     display: flex;
     align-items: center;
@@ -295,8 +346,6 @@ body {
     background: var(--border);
     flex: 1;
 }
-
-/* REGISTER */
 
 .register-section {
     text-align: center;
@@ -320,8 +369,6 @@ body {
     text-decoration: underline;
 }
 
-/* VERIFICATION */
-
 .verification-note {
     display: flex;
     gap: 12px;
@@ -342,106 +389,16 @@ body {
     line-height: 1.6;
 }
 
-/* RESPONSIVE DESIGN */
-
-@media (max-width: 900px) {
-
-    .page-wrapper {
-        grid-template-columns: 1fr;
-    }
-
-    .brand-section {
-        min-height: auto;
-        padding: 40px;
-    }
-
-    .hero-content {
-        margin-top: 55px;
-    }
-
-    .features {
-        margin-top: 40px;
-    }
-
-    .brand-footer {
-        margin-top: 40px;
-    }
-
-    .login-section {
-        padding: 55px 25px;
-    }
-}
-
-@media (max-width: 500px) {
-
-    .brand-section {
-        padding: 30px 25px;
-    }
-
-    .brand-logo h1 {
-        font-size: 25px;
-    }
-
-    .hero-content h2 {
-        font-size: 42px;
-    }
-
-    .features {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .login-section {
-        padding: 45px 22px;
-    }
-
-    .login-heading h2 {
-        font-size: 29px;
-    }
-
-    .brand-footer {
-        font-size: 10px;
-    }
-}
-
-/* REGISTRATION PAGE */
+/* ---------- REGISTRATION PAGE ---------- */
 
 .login-form-section {
     overflow-y: auto;
 }
 
 .login-form {
+    width: 100%;
     max-width: 460px;
 }
-
-.login-form textarea {
-    width: 100%;
-    min-height: 85px;
-    padding: 13px;
-    margin: 8px 0 18px;
-    border: 1px solid #E2E8F0;
-    border-radius: 8px;
-    font-family: inherit;
-    font-size: 14px;
-    resize: vertical;
-    outline: none;
-}
-
-.login-form textarea:focus {
-    border-color: #2563EB;
-}
-
-.approval-note {
-    margin-top: 20px;
-    padding: 12px;
-    background: #EFF6FF;
-    color: #1D4ED8;
-    border-radius: 8px;
-    font-size: 12px;
-    line-height: 1.6;
-}
-
-/* ===== REGISTRATION PAGE COMPATIBILITY FIX ===== */
 
 .login-container {
     display: grid;
@@ -452,9 +409,13 @@ body {
 
 .login-brand {
     background:
-        radial-gradient(circle at 80% 20%,
-        rgba(37, 99, 235, 0.24), transparent 35%),
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(37, 99, 235, 0.24),
+            transparent 35%
+        ),
         linear-gradient(140deg, #111827, #0b1220);
+
     color: #ffffff;
     padding: 55px 8%;
     display: flex;
@@ -486,7 +447,7 @@ body {
     line-height: 1.8;
 }
 
-.brand-footer {
+.login-brand .brand-footer {
     margin-top: 70px;
     font-size: 11px;
     letter-spacing: 2px;
@@ -500,11 +461,6 @@ body {
     justify-content: center;
     padding: 45px 30px;
     overflow-y: auto;
-}
-
-.login-form {
-    width: 100%;
-    max-width: 460px;
 }
 
 .login-form h2 {
@@ -549,9 +505,10 @@ body {
     font-family: inherit;
 }
 
-.login-button {
+.login-form .login-button {
     width: 100%;
     padding: 15px;
+    height: auto;
     margin-top: 22px;
     border: none;
     border-radius: 8px;
@@ -562,7 +519,7 @@ body {
     cursor: pointer;
 }
 
-.login-button:hover {
+.login-form .login-button:hover {
     background: #1d4ed8;
 }
 
@@ -588,32 +545,7 @@ body {
     line-height: 1.6;
 }
 
-@media (max-width: 768px) {
-    .login-container {
-        grid-template-columns: 1fr;
-    }
-
-    .login-brand {
-        min-height: 280px;
-        padding: 35px 25px;
-    }
-
-    .brand-content h1 {
-        margin-bottom: 25px;
-    }
-
-    .brand-footer {
-        margin-top: 30px;
-    }
-
-    .login-form-section {
-        padding: 35px 22px;
-    }
-}
-
-/* =====================================
-   FAHRENHEIT OUTLET DASHBOARD
-===================================== */
+/* ---------- DASHBOARD ---------- */
 
 .dashboard-body {
     margin: 0;
@@ -697,45 +629,81 @@ body {
     font-size: 14px;
 }
 
-/* MAIN AREA */
+/* DASHBOARD MAIN */
 
 .dashboard-main {
     flex: 1;
     min-width: 0;
+    position: relative;
+    isolation: isolate;
+    background: #f1f5f9;
 }
 
 .dashboard-topbar {
     min-height: 82px;
-    background: white;
-    padding: 18px 35px;
+    background: linear-gradient(
+        120deg,
+        #111827,
+        #1e293b,
+        #172554
+    );
+    padding: 25px 30px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid #e2e8f0;
+    gap: 15px;
+    border: 1px solid rgba(96, 165, 250, 0.18);
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.20);
+    position: relative;
+    overflow: hidden;
 }
 
 .dashboard-topbar h2 {
-    margin: 0;
-    font-size: 21px;
+    color: #ffffff;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    margin-bottom: 8px;
+    position: relative;
+    display: inline-block;
+    animation: headingReveal 1s ease-out both;
+}
+
+.dashboard-topbar h2::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 3px;
+    margin-top: 9px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #2563eb, #60a5fa);
+    animation: topbarLine 1.5s ease-out;
 }
 
 .dashboard-topbar p {
-    margin: 6px 0 0;
-    color: #64748b;
-    font-size: 12px;
+    color: #cbd5e1;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.25px;
+    animation: headingReveal 1.2s ease-out both;
 }
 
 .profile-area {
     display: flex;
     align-items: center;
     gap: 12px;
+    position: relative;
+    z-index: 2;
 }
 
 .profile-avatar {
     width: 40px;
     height: 40px;
-    background: #dbeafe;
-    color: #2563eb;
+    background: #2563eb;
+    color: #ffffff;
+    border: 2px solid #60a5fa;
     border-radius: 50%;
     display: grid;
     place-items: center;
@@ -748,16 +716,31 @@ body {
 }
 
 .profile-area strong {
+    color: #ffffff;
     font-size: 13px;
 }
 
 .profile-area small {
-    color: #64748b;
+    color: #93c5fd;
     font-size: 11px;
     margin-top: 4px;
 }
 
-/* CONTENT */
+.dashboard-topbar::before {
+    content: "";
+    position: absolute;
+    top: -80px;
+    right: -100px;
+    width: 250px;
+    height: 200px;
+    background: rgba(37, 99, 235, 0.13);
+    filter: blur(55px);
+    border-radius: 50%;
+    animation: topbarGlow 5s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+/* DASHBOARD CONTENT */
 
 .dashboard-content {
     padding: 30px 35px;
@@ -798,7 +781,11 @@ body {
     white-space: nowrap;
 }
 
-/* STATISTICS */
+.primary-action:hover {
+    background: #dbeafe;
+}
+
+/* DASHBOARD STATISTICS */
 
 .stats-grid {
     display: grid;
@@ -922,7 +909,7 @@ body {
     line-height: 1.5;
 }
 
-/* RECENT ORDERS TABLE */
+/* RECENT ORDERS */
 
 .recent-heading {
     display: flex;
@@ -944,7 +931,8 @@ body {
     border-radius: 10px;
 }
 
-.orders-table {
+.orders-table,
+.orders-table-wrapper .orders-table {
     width: 100%;
     border-collapse: collapse;
     min-width: 600px;
@@ -993,67 +981,7 @@ body {
     font-size: 11px;
 }
 
-/* RESPONSIVE DESIGN */
-
-@media (max-width: 1100px) {
-    .stats-grid,
-    .quick-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 700px) {
-    .dashboard-layout {
-        display: block;
-    }
-
-    .sidebar {
-        width: auto;
-        padding: 15px;
-    }
-
-    .sidebar-menu {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 5px;
-    }
-
-    .menu-heading {
-        display: none;
-    }
-
-    .menu-link {
-        padding: 10px;
-        font-size: 11px;
-    }
-
-    .sidebar-bottom {
-        margin-top: 10px;
-    }
-
-    .dashboard-topbar {
-        padding: 18px;
-        gap: 15px;
-    }
-
-    .dashboard-content {
-        padding: 18px;
-    }
-
-    .welcome-banner {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .stats-grid,
-    .quick-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* =====================================
-   FAHRENHEIT OUTLET ORDER PAGE
-===================================== */
+/* ---------- ORDER PAGE ---------- */
 
 .order-page {
     min-height: 100vh;
@@ -1083,15 +1011,6 @@ body {
     font-size: 13px;
 }
 
-.back-link {
-    color: white;
-    text-decoration: none;
-    background: #2563eb;
-    padding: 11px 18px;
-    border-radius: 8px;
-    font-size: 13px;
-}
-
 .order-content {
     max-width: 1250px;
     margin: auto;
@@ -1112,6 +1031,8 @@ body {
     margin: 0;
 }
 
+/* ORDER SECTIONS */
+
 .catalogue-section,
 .cart-section,
 .delivery-section {
@@ -1129,6 +1050,8 @@ body {
     margin-bottom: 22px;
     font-size: 19px;
 }
+
+/* CAKE GRID */
 
 .cake-grid {
     display: grid;
@@ -1150,13 +1073,24 @@ body {
 }
 
 .cake-image {
-    height: 165px;
-    background: #eff6ff;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #f1f5f9;
     display: flex;
     align-items: center;
     justify-content: center;
     color: #64748b;
     font-size: 14px;
+}
+
+.cake-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
 }
 
 .cake-details {
@@ -1192,6 +1126,8 @@ body {
     box-sizing: border-box;
 }
 
+/* ORDER BUTTONS */
+
 .add-to-order {
     width: 100%;
     margin-top: 15px;
@@ -1202,6 +1138,7 @@ body {
     color: white;
     font-weight: 600;
     cursor: pointer;
+    transition: 0.2s;
 }
 
 .add-to-order:hover {
@@ -1266,40 +1203,7 @@ body {
     background: #1d4ed8;
 }
 
-@media (max-width: 600px) {
-    .order-header {
-        gap: 15px;
-        flex-wrap: wrap;
-    }
-
-    .order-content {
-        padding: 22px 14px;
-    }
-
-    .catalogue-section,
-    .cart-section,
-    .delivery-section {
-        padding: 17px;
-    }
-}
-/* Cake image size adjustment */
-.cake-image {
-    width: 100%;
-    height: 200px;
-    overflow: hidden;
-    border-radius: 12px;
-    background: #f1f5f9;
-}
-
-.cake-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center;
-    display: block;
-}
-
-/* MY ORDERS PAGE */
+/* ---------- MY ORDERS PAGE ---------- */
 
 .orders-top {
     display: flex;
@@ -1315,9 +1219,7 @@ body {
     overflow-x: auto;
 }
 
-.orders-table {
-    width: 100%;
-    border-collapse: collapse;
+.orders-table-wrapper .orders-table {
     min-width: 750px;
 }
 
@@ -1325,23 +1227,23 @@ body {
 .orders-table td {
     padding: 16px;
     text-align: left;
-    border-bottom: 1px solid #E2E8F0;
+    border-bottom: 1px solid #e2e8f0;
     font-size: 14px;
 }
 
 .orders-table th {
-    background: #F8FAFC;
-    color: #64748B;
+    background: #f8fafc;
+    color: #64748b;
     font-weight: 600;
 }
 
 .empty-orders {
     text-align: center !important;
     padding: 40px !important;
-    color: #64748B;
+    color: #64748b;
 }
 
-/* DAILY BILLING PAGE */
+/* ---------- DAILY BILLING ---------- */
 
 .billing-cards {
     display: grid;
@@ -1351,31 +1253,25 @@ body {
 }
 
 .billing-card {
-    background: #F8FAFC;
-    border: 1px solid #E2E8F0;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
     border-radius: 12px;
     padding: 22px;
 }
 
 .billing-card h3 {
-    color: #64748B;
+    color: #64748b;
     font-size: 14px;
     margin-bottom: 12px;
 }
 
 .billing-card p {
-    color: #2563EB;
+    color: #2563eb;
     font-size: 25px;
     font-weight: 700;
 }
 
-@media (max-width: 768px) {
-    .billing-cards {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-/* DELIVERY TRACKING */
+/* ---------- DELIVERY TRACKING ---------- */
 
 .delivery-steps {
     display: grid;
@@ -1386,8 +1282,8 @@ body {
 
 .delivery-step {
     padding: 20px;
-    background: #F8FAFC;
-    border: 1px solid #E2E8F0;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
     border-radius: 12px;
 }
 
@@ -1397,7 +1293,7 @@ body {
     height: 35px;
     align-items: center;
     justify-content: center;
-    background: #2563EB;
+    background: #2563eb;
     color: white;
     border-radius: 50%;
     font-weight: 700;
@@ -1411,17 +1307,11 @@ body {
 }
 
 .delivery-step p {
-    color: #64748B;
+    color: #64748b;
     font-size: 13px;
 }
 
-@media (max-width: 768px) {
-    .delivery-steps {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-/* OUTLET SETTINGS */
+/* ---------- OUTLET SETTINGS ---------- */
 
 .settings-field {
     margin-bottom: 20px;
@@ -1439,7 +1329,7 @@ body {
 .settings-field textarea {
     width: 100%;
     padding: 13px;
-    border: 1px solid #E2E8F0;
+    border: 1px solid #e2e8f0;
     border-radius: 8px;
     font-size: 14px;
     font-family: inherit;
@@ -1448,17 +1338,17 @@ body {
 
 .settings-field input:focus,
 .settings-field textarea:focus {
-    border-color: #2563EB;
+    border-color: #2563eb;
 }
 
 .settings-field textarea {
     resize: vertical;
 }
 
-/* CUSTOM CAKE VOICE RECORDING */
+/* ---------- CUSTOM CAKE VOICE RECORDING ---------- */
 
 #customCakeForm .settings-field p {
-    color: #64748B;
+    color: #64748b;
     font-size: 13px;
     margin: 8px 0 15px;
 }
@@ -1475,17 +1365,21 @@ body {
 }
 
 #startRecording {
-    background: #2563EB;
+    background: #2563eb;
     color: white;
+}
+
+#startRecording:hover {
+    background: #1d4ed8;
 }
 
 #stopRecording {
-    background: #1F2937;
+    background: #1f2937;
     color: white;
 }
 
-#startRecording:disabled,
-#stopRecording:disabled {
+#stopRecording:disabled,
+#startRecording:disabled {
     opacity: 0.5;
     cursor: not-allowed;
 }
@@ -1498,20 +1392,23 @@ body {
 }
 
 #recordingStatus {
-    color: #64748B;
+    color: #64748b;
     font-size: 13px;
     margin-top: 12px;
 }
 
-/* FAHRENHEIT - CINEMATIC CAKE SLIDESHOW */
+/* ---------- CUSTOM REQUEST PAGE HEADER ---------- */
 
-.dashboard-main {
-    position: relative;
-    isolation: isolate;
-    background: transparent !important;
+.request-page-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
 }
 
-.cake-motion-bg {
+/* ---------- CAKE BACKGROUND SLIDESHOW ---------- */
+
+.dashboard-main .cake-motion-bg {
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -1523,14 +1420,13 @@ body {
 .cake-slide {
     position: absolute;
     inset: 0;
-    background-size: cover;
-    background-position: center;
+    background-size: 48% auto;
+    background-position: right center;
     background-repeat: no-repeat;
     opacity: 0;
+    filter: brightness(0.72) saturate(0.85);
     animation: cakeFade 24s infinite, cakeZoom 8s infinite alternate;
 }
-
-/* FOUR CAKE PHOTOS */
 
 .slide-one {
     background-image: url("../images/chocolate-cake.jpg.jpeg");
@@ -1552,86 +1448,149 @@ body {
     animation-delay: 18s, 0s;
 }
 
-/* FADE TRANSITION */
-
-@keyframes cakeFade {
-    0%, 100% {
-        opacity: 0;
-    }
-
-    5%, 25% {
-        opacity: 1;
-    }
-
-    30% {
-        opacity: 0;
-    }
-}
-
-/* SLOW ZOOM MOTION */
-
-@keyframes cakeZoom {
-    from {
-        transform: scale(1);
-    }
-
-    to {
-        transform: scale(1.15);
-    }
-}
-
-/* DARK CINEMATIC OVERLAY */
-
-.cake-motion-bg::after {
+.dashboard-main .cake-motion-bg::after {
     content: "";
     position: absolute;
     inset: 0;
     background: linear-gradient(
         90deg,
-        rgba(17, 24, 39, 0.82),
-        rgba(17, 24, 39, 0.48),
-        rgba(17, 24, 39, 0.25)
+        #111827 0%,
+        rgba(17, 24, 39, 0.94) 28%,
+        rgba(17, 24, 39, 0.62) 65%,
+        rgba(17, 24, 39, 0.40) 100%
     );
 }
-
-/* KEEP DASHBOARD CONTENT ABOVE BACKGROUND */
 
 .dashboard-main > *:not(.cake-motion-bg) {
     position: relative;
     z-index: 1;
 }
 
-/* REFINED FAHRENHEIT CAKE BACKGROUND */
+/* ---------- CUSTOM POPUP ---------- */
 
-.cake-motion-bg {
-    background: #111827 !important;
-    overflow: hidden;
-}
-
-/* Smaller and softer cake photos */
-.cake-slide {
-    background-size: 48% auto !important;
-    background-position: right center !important;
-    background-repeat: no-repeat !important;
-    filter: brightness(0.72) saturate(0.85);
-}
-
-/* Blend photos into the dashboard */
-.cake-motion-bg::after {
-    content: "";
-    position: absolute;
+.fh-popup-overlay {
+    position: fixed;
     inset: 0;
-    background:
-        linear-gradient(
-            90deg,
-            #111827 0%,
-            rgba(17, 24, 39, 0.94) 28%,
-            rgba(17, 24, 39, 0.62) 65%,
-            rgba(17, 24, 39, 0.40) 100%
-        );
+    background: rgba(15, 25, 40, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 99999;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.25s ease;
 }
 
-/* Softer transition */
+.fh-popup-overlay.fh-popup-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.fh-popup-box {
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+    padding: 35px 28px 28px;
+    background: #ffffff;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    transform: translateY(20px) scale(0.96);
+    transition: 0.25s ease;
+}
+
+.fh-popup-visible .fh-popup-box {
+    transform: translateY(0) scale(1);
+}
+
+.fh-popup-close {
+    position: absolute;
+    top: 12px;
+    right: 17px;
+    border: none;
+    background: transparent;
+    color: #718096;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.fh-popup-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: bold;
+    background: #e5eefc;
+    color: #2866ae;
+}
+
+.fh-popup-box h2 {
+    font-size: 22px;
+    color: #173b70;
+    margin-bottom: 12px;
+}
+
+.fh-popup-box p {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.fh-popup-button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #2866ae;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.fh-popup-button:hover {
+    background: #173b70;
+}
+
+.fh-success .fh-popup-icon {
+    background: #e3f5ea;
+    color: #23834b;
+}
+
+.fh-success .fh-popup-button {
+    background: #2866ae;
+}
+
+.fh-error .fh-popup-icon {
+    background: #fce8e8;
+    color: #d33b3b;
+}
+
+.fh-error .fh-popup-button {
+    background: #c6283d;
+}
+
+.fh-warning .fh-popup-icon {
+    background: #fff3d8;
+    color: #b7791f;
+}
+
+.fh-info .fh-popup-icon {
+    background: #e5eefc;
+    color: #2866ae;
+}
+
+/* ---------- ANIMATIONS ---------- */
+
 @keyframes cakeFade {
     0%, 100% {
         opacity: 0;
@@ -1646,7 +1605,6 @@ body {
     }
 }
 
-/* Gentle movement */
 @keyframes cakeZoom {
     from {
         transform: scale(1);
@@ -1657,200 +1615,297 @@ body {
     }
 }
 
-/* PREMIUM DASHBOARD TOPBAR TYPOGRAPHY */
-
-.dashboard-topbar h2 {
-    color: #E8BD78 !important;
-    font-size: 28px;
-    font-weight: 750;
-    letter-spacing: 0.6px;
-    text-shadow: 0 2px 12px rgba(214, 168, 95, 0.22);
-    margin-bottom: 7px;
-}
-
-.dashboard-topbar p {
-    color: #E5E7EB !important;
-    font-size: 14px;
-    font-weight: 400;
-    letter-spacing: 0.3px;
-}
-
-/* MANAGER NAME */
-.dashboard-topbar .profile-area strong {
-    color: #F5D9A5 !important;
-}
-
-.dashboard-topbar .profile-area small {
-    color: #CBD5E1 !important;
-}
-
-/* FAHRENHEIT - PROFESSIONAL DASHBOARD HEADING */
-
-.dashboard-topbar h2 {
-    font-family: "Inter", "Segoe UI", sans-serif !important;
-    font-size: 30px;
-    font-weight: 800;
-    letter-spacing: -0.8px;
-    color: #F8FAFC !important;
-    margin-bottom: 8px;
-    position: relative;
-    display: inline-block;
-    animation: headingReveal 1s ease-out both;
-    text-shadow: 0 0 18px rgba(96, 165, 250, 0.18);
-}
-
-/* Animated blue underline */
-.dashboard-topbar h2::after {
-    content: "";
-    display: block;
-    width: 55px;
-    height: 3px;
-    margin-top: 9px;
-    border-radius: 10px;
-    background: linear-gradient(
-        90deg,
-        #2563EB,
-        #60A5FA,
-        #A5D8FF
-    );
-    animation: underlineExpand 1.2s ease-out both;
-}
-
-/* Subtitle */
-.dashboard-topbar p {
-    color: #CBD5E1 !important;
-    font-family: "Inter", "Segoe UI", sans-serif;
-    font-size: 14px;
-    font-weight: 400;
-    letter-spacing: 0.25px;
-    animation: headingReveal 1.2s ease-out both;
-}
-
-/* Manager name */
-.dashboard-topbar .profile-area strong {
-    color: #F8FAFC !important;
-    font-weight: 650;
-}
-
-.dashboard-topbar .profile-area small {
-    color: #93C5FD !important;
-}
-
-/* Heading entrance */
 @keyframes headingReveal {
     from {
         opacity: 0;
         transform: translateY(12px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-/* Blue underline animation */
-@keyframes underlineExpand {
+@keyframes topbarLine {
     from {
         width: 0;
-        opacity: 0;
     }
+
     to {
-        width: 55px;
-        opacity: 1;
+        width: 65px;
     }
 }
 
-/* Accessibility */
+@keyframes topbarGlow {
+    from {
+        transform: translateX(-20px);
+    }
+
+    to {
+        transform: translateX(20px);
+    }
+}
+
+/* ---------- RESPONSIVE DESIGN ---------- */
+
+@media (max-width: 1100px) {
+    .stats-grid,
+    .quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .billing-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .page-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .brand-section {
+        min-height: auto;
+        padding: 40px;
+    }
+
+    .hero-content {
+        margin-top: 55px;
+    }
+
+    .features {
+        margin-top: 40px;
+    }
+
+    .brand-section .brand-footer {
+        margin-top: 40px;
+    }
+
+    .login-section {
+        padding: 55px 25px;
+    }
+}
+
+@media (max-width: 768px) {
+    .login-container {
+        grid-template-columns: 1fr;
+    }
+
+    .login-brand {
+        min-height: 280px;
+        padding: 35px 25px;
+    }
+
+    .brand-content h1 {
+        margin-bottom: 25px;
+    }
+
+    .login-brand .brand-footer {
+        margin-top: 30px;
+    }
+
+    .login-form-section {
+        padding: 35px 22px;
+    }
+
+    .delivery-steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .dashboard-layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: auto;
+        padding: 15px;
+    }
+
+    .sidebar-menu {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .menu-heading {
+        display: none;
+    }
+
+    .menu-link {
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 10px;
+    }
+
+    .dashboard-topbar {
+        padding: 18px;
+        gap: 15px;
+    }
+
+    .dashboard-content {
+        padding: 18px;
+    }
+
+    .welcome-banner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    .order-header {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .order-content {
+        padding: 22px 14px;
+    }
+
+    .catalogue-section,
+    .cart-section,
+    .delivery-section {
+        padding: 17px;
+    }
+}
+
+@media (max-width: 500px) {
+    .brand-section {
+        padding: 30px 25px;
+    }
+
+    .brand-logo h1 {
+        font-size: 25px;
+    }
+
+    .hero-content h2 {
+        font-size: 42px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .login-section {
+        padding: 45px 22px;
+    }
+
+    .login-heading h2 {
+        font-size: 29px;
+    }
+
+    .brand-section .brand-footer {
+        font-size: 10px;
+    }
+
+    .billing-cards,
+    .delivery-steps {
+        grid-template-columns: 1fr;
+    }
+
+    .fh-popup-box {
+        padding: 32px 20px 22px;
+    }
+
+    .dashboard-topbar h2 {
+        font-size: 23px;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .dashboard-topbar h2,
     .dashboard-topbar p,
-    .dashboard-topbar h2::after {
+    .dashboard-topbar h2::after,
+    .cake-slide,
+    .dashboard-topbar::before {
         animation: none !important;
     }
 }
 
-/* PROFESSIONAL DARK DASHBOARD TOP BAR */
+/* ==========================================
+   PLACE ORDER - SELECTED CAKES TABLE
+========================================== */
 
-.dashboard-topbar {
-    background: linear-gradient(
-        120deg,
-        #111827,
-        #1E293B,
-        #172554
-    ) !important;
-
-    padding: 25px 30px;
-    border: 1px solid rgba(96, 165, 250, 0.18);
-    border-radius: 14px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.20);
-    position: relative;
-    overflow: hidden;
+.cart-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 18px;
 }
 
-/* Heading */
-.dashboard-topbar h2 {
-    color: #FFFFFF !important;
-    font-family: "Segoe UI", sans-serif !important;
-    font-size: 29px;
-    font-weight: 800;
-    letter-spacing: 0.3px;
-    text-shadow: 0 2px 15px rgba(96, 165, 250, 0.25);
+.cart-table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    text-align: left;
 }
 
-/* Subtitle */
-.dashboard-topbar p {
-    color: #CBD5E1 !important;
-    font-size: 14px;
+.cart-table thead {
+    background: #eff6ff;
 }
 
-/* Animated blue accent */
-.dashboard-topbar h2::after {
-    content: "";
-    display: block;
-    width: 65px;
-    height: 3px;
-    margin-top: 9px;
-    border-radius: 10px;
-    background: linear-gradient(90deg, #2563EB, #60A5FA);
-    animation: topbarLine 1.5s ease-out;
+.cart-table th {
+    padding: 15px 13px;
+    color: #1e40af;
+    font-size: 12px;
+    font-weight: 700;
+    border-bottom: 1px solid #dbeafe;
 }
 
-@keyframes topbarLine {
-    from { width: 0; }
-    to { width: 65px; }
+.cart-table td {
+    padding: 15px 13px;
+    font-size: 13px;
+    color: #172033;
+    border-bottom: 1px solid #e2e8f0;
 }
 
-/* Profile details */
-.dashboard-topbar .profile-area strong {
-    color: #FFFFFF !important;
+.cart-table tbody tr:hover {
+    background: #f8fafc;
 }
 
-.dashboard-topbar .profile-area small {
-    color: #93C5FD !important;
+.cart-table .cart-cake-name {
+    font-weight: 700;
 }
 
-.dashboard-topbar .profile-avatar {
-    background: #2563EB !important;
-    color: #FFFFFF !important;
-    border: 2px solid #60A5FA;
+.cart-table input,
+.cart-table select {
+    max-width: 100px;
+    padding: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #fff;
 }
 
-/* Subtle animated light */
-.dashboard-topbar::before {
-    content: "";
-    position: absolute;
-    top: -80px;
-    right: -100px;
-    width: 250px;
-    height: 200px;
-    background: rgba(37, 99, 235, 0.13);
-    filter: blur(55px);
-    border-radius: 50%;
-    animation: topbarGlow 5s ease-in-out infinite alternate;
-    pointer-events: none;
+.cart-remove-btn {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
 }
 
-@keyframes topbarGlow {
-    from { transform: translateX(-20px); }
-    to { transform: translateX(20px); }
+.cart-remove-btn:hover {
+    background: #fecaca;
+}
+
+.cart-table-empty {
+    text-align: center;
+    padding: 28px !important;
+    color: #64748b !important;
+}
+
+@media (max-width: 600px) {
+    .cart-table-wrapper {
+        margin-left: -5px;
+        width: calc(100% + 10px);
+    }
 }

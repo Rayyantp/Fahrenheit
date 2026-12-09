@@ -1,22 +1,45 @@
 
-// ==========================================
-// FAHRENHEIT OUTLET PORTAL
-// LOGIN FUNCTION
-// ==========================================
+/* ==========================================
+   FAHRENHEIT OUTLET PORTAL
+   COMPLETE OUTLET JAVASCRIPT
+========================================== */
+
+
+/* ==========================================
+   COMMON POPUP FUNCTION
+========================================== */
+
+function outletPopup(message, type = "info", title = "") {
+    if (typeof window.showPopup === "function") {
+        window.showPopup(message, type, title);
+    } else {
+        console.error("Popup system not loaded:", message);
+    }
+}
+
+
+/* ==========================================
+   LOGIN FUNCTION
+========================================== */
 
 const loginForm = document.getElementById("loginForm");
 
 if (loginForm) {
     loginForm.addEventListener("submit", function (event) {
         event.preventDefault();
-        alert("Login backend is not connected yet.");
+
+        outletPopup(
+            "Login backend is not connected yet.",
+            "info",
+            "Login Information"
+        );
     });
 }
 
 
-// ==========================================
-// REGISTRATION FUNCTION
-// ==========================================
+/* ==========================================
+   REGISTRATION FUNCTION
+========================================== */
 
 const registerForm = document.getElementById("registerForm");
 
@@ -24,29 +47,38 @@ if (registerForm) {
     registerForm.addEventListener("submit", function (event) {
         event.preventDefault();
 
-        const password = document.getElementById("password").value;
-        const confirmPassword = document.getElementById("confirmPassword").value;
+        const password = document.getElementById("password")?.value || "";
+        const confirmPassword =
+            document.getElementById("confirmPassword")?.value || "";
 
         if (password !== confirmPassword) {
-            alert("Passwords do not match!");
+            outletPopup(
+                "Passwords do not match!",
+                "error",
+                "Password Error"
+            );
             return;
         }
 
-        alert("Registration completed! Backend and admin approval will be connected later.");
+        outletPopup(
+            "Registration completed! Backend and admin approval will be connected later.",
+            "success",
+            "Registration Successful"
+        );
     });
 }
 
 
-// ==========================================
-// COMMON CAKE CATALOGUE
-// DEMO PRICES ONLY
-// ==========================================
+/* ==========================================
+   COMMON CAKE CATALOGUE
+   DEMO PRICES ONLY
+========================================== */
 
 const cakes = [
     {
         id: 1,
         name: "Chocolate Cake",
-        image:"images/chocolate-cake.jpg.jpeg",
+        image: "images/chocolate-cake.jpg.jpeg",
         description: "Rich and delicious chocolate cake.",
         sizes: [
             { name: "½ KG", price: 450 },
@@ -70,7 +102,7 @@ const cakes = [
     {
         id: 3,
         name: "Vanilla Cake",
-         image:"images/vanilla-cake.jpg.jpeg",
+        image: "images/vanilla-cake.jpg.jpeg",
         description: "Soft vanilla cake with cream.",
         sizes: [
             { name: "½ KG", price: 400 },
@@ -82,7 +114,7 @@ const cakes = [
     {
         id: 4,
         name: "Red Velvet Cake",
-         image:"images/red-velvet.jpg.jpeg",
+        image: "images/red-velvet.jpg.jpeg",
         description: "Premium red velvet cream cake.",
         sizes: [
             { name: "½ KG", price: 550 },
@@ -94,9 +126,9 @@ const cakes = [
 ];
 
 
-// ==========================================
-// ORDER PAGE ELEMENTS
-// ==========================================
+/* ==========================================
+   ORDER PAGE ELEMENTS
+========================================== */
 
 const cakeCatalogue = document.getElementById("cakeCatalogue");
 const cartItems = document.getElementById("cartItems");
@@ -107,9 +139,9 @@ const reviewOrderBtn = document.getElementById("reviewOrderBtn");
 let cart = [];
 
 
-// ==========================================
-// DISPLAY CAKES
-// ==========================================
+/* ==========================================
+   DISPLAY CAKES
+========================================== */
 
 if (cakeCatalogue) {
 
@@ -118,10 +150,9 @@ if (cakeCatalogue) {
         cakeCatalogue.innerHTML = cakes.map(cake => `
             <div class="cake-card">
 
-            <div class="cake-image">
-    <img src="${cake.image}" alt="${cake.name}">
-</div>
-
+                <div class="cake-image">
+                    <img src="${cake.image}" alt="${cake.name}">
+                </div>
 
                 <div class="cake-details">
 
@@ -166,9 +197,9 @@ if (cakeCatalogue) {
     }
 
 
-    // ======================================
-    // ADD CAKE TO CART
-    // ======================================
+    /* ======================================
+       ADD CAKE TO CART
+    ====================================== */
 
     cakeCatalogue.addEventListener("click", function (event) {
 
@@ -180,20 +211,37 @@ if (cakeCatalogue) {
 
         const cake = cakes.find(item => item.id === cakeId);
 
-        const sizeIndex = Number(
-            document.getElementById(`size-${cakeId}`).value
-        );
+        if (!cake) {
+            outletPopup(
+                "The selected cake could not be found.",
+                "error",
+                "Cake Not Found"
+            );
+            return;
+        }
 
-        const quantity = Number(
-            document.getElementById(`quantity-${cakeId}`).value
-        );
+        const sizeInput = document.getElementById(`size-${cakeId}`);
+        const quantityInput = document.getElementById(`quantity-${cakeId}`);
 
-        if (!Number.isInteger(quantity) || quantity < 1 || quantity > 100) {
-            alert("Please enter a quantity between 1 and 100.");
+        const sizeIndex = Number(sizeInput.value);
+        const quantity = Number(quantityInput.value);
+
+        if (
+            !Number.isInteger(quantity) ||
+            quantity < 1 ||
+            quantity > 100
+        ) {
+            outletPopup(
+                "Please enter a quantity between 1 and 100.",
+                "warning",
+                "Invalid Quantity"
+            );
             return;
         }
 
         const selectedSize = cake.sizes[sizeIndex];
+
+        if (!selectedSize) return;
 
         const existingItem = cart.find(item =>
             item.cakeId === cakeId &&
@@ -214,103 +262,175 @@ if (cakeCatalogue) {
 
         displayCart();
 
-        alert(cake.name + " added to your order!");
+        // POPUP APPEARS IMMEDIATELY AFTER ADDING CAKE
+        outletPopup(
+            cake.name + " added to your order!",
+            "success",
+            "Added to Order!"
+        );
     });
 
 
-    // ======================================
-    // DISPLAY CART AND CALCULATE TOTAL
-    // ======================================
+    /* ======================================
+       DISPLAY CART AND CALCULATE TOTAL
+    ====================================== */
 
-    function displayCart() {
+   
+function displayCart() {
 
-        if (cart.length === 0) {
+    if (!cartItems || !emptyCart || !cartTotal) return;
 
-            emptyCart.style.display = "block";
-            cartItems.innerHTML = "";
-            cartTotal.textContent = "₹0";
+    // Empty cart
+    if (cart.length === 0) {
+        emptyCart.style.display = "block";
+        cartItems.innerHTML = "";
+        cartTotal.textContent = "₹0";
+        return;
+    }
 
-            return;
-        }
+    emptyCart.style.display = "none";
 
-        emptyCart.style.display = "none";
+    let total = 0;
 
-        let total = 0;
+    // Create selected cakes table
+    cartItems.innerHTML = `
+        <div class="cart-table-wrapper">
+            <table class="cart-table">
 
-        cartItems.innerHTML = cart.map((item, index) => {
+                <thead>
+                    <tr>
+                        <th>Sl. No.</th>
+                        <th>Cake Name</th>
+                        <th>Size</th>
+                        <th>Quantity</th>
+                        <th>Unit Price</th>
+                        <th>Subtotal</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
 
-            const subtotal = item.price * item.quantity;
+                <tbody>
+                    ${cart.map((item, index) => {
 
-            total += subtotal;
+                        const subtotal = item.price * item.quantity;
+                        total += subtotal;
 
-            return `
-                <div class="cart-item">
+                        return `
+                            <tr>
+                                <td>${index + 1}</td>
 
-                    <div>
-                        <strong>${item.name}</strong>
-                        <p>${item.size} × ${item.quantity}</p>
-                        <small>₹${item.price} each</small>
-                    </div>
+                                <td class="cart-cake-name">
+                                    ${item.name}
+                                </td>
 
-                    <div>
-                        <strong>₹${subtotal.toLocaleString("en-IN")}</strong>
+                                <td>${item.size}</td>
 
-                        <button
-                            type="button"
-                            class="remove-item"
-                            data-index="${index}">
-                            Remove
-                        </button>
-                    </div>
+                                <td>${item.quantity}</td>
 
-                </div>
-            `;
+                                <td>
+                                    ₹${item.price.toLocaleString("en-IN")}
+                                </td>
 
-        }).join("");
+                                <td>
+                                    <strong>
+                                        ₹${subtotal.toLocaleString("en-IN")}
+                                    </strong>
+                                </td>
 
-        cartTotal.textContent = "₹" + total.toLocaleString("en-IN");
+                                <td>
+                                    <button
+                                        type="button"
+                                        class="cart-remove-btn remove-item"
+                                        data-index="${index}">
+                                        Remove
+                                    </button>
+                                </td>
+                            </tr>
+                        `;
+
+                    }).join("")}
+                </tbody>
+
+            </table>
+        </div>
+    `;
+
+    // Update estimated total
+    cartTotal.textContent = "₹" + total.toLocaleString("en-IN");
+}
+
+
+
+    /* ======================================
+       REMOVE CART ITEM
+    ====================================== */
+
+    if (cartItems) {
+
+        cartItems.addEventListener("click", function (event) {
+
+            const button = event.target.closest(".remove-item");
+
+            if (!button) return;
+
+            const index = Number(button.dataset.index);
+
+            if (!Number.isInteger(index) || index < 0 || index >= cart.length) {
+                return;
+            }
+
+            const removedCake = cart[index].name;
+
+            cart.splice(index, 1);
+
+            displayCart();
+
+            outletPopup(
+                removedCake + " removed from your cart.",
+                "info",
+                "Item Removed"
+            );
+        });
     }
 
 
-    // ======================================
-    // REMOVE CART ITEM
-    // ======================================
-
-    cartItems.addEventListener("click", function (event) {
-
-        const button = event.target.closest(".remove-item");
-
-        if (!button) return;
-
-        const index = Number(button.dataset.index);
-
-        cart.splice(index, 1);
-
-        displayCart();
-    });
-
-
-    // ======================================
-    // REVIEW ORDER
-    // ======================================
+    /* ======================================
+       REVIEW ORDER
+    ====================================== */
 
     if (reviewOrderBtn) {
 
         reviewOrderBtn.addEventListener("click", function () {
 
             if (cart.length === 0) {
-                alert("Please add at least one cake to your order.");
+                outletPopup(
+                    "Please add at least one cake to your order.",
+                    "warning",
+                    "Your Cart Is Empty"
+                );
                 return;
             }
 
-            const deliveryDate =
-                document.getElementById("deliveryDate").value;
+            const deliveryDateInput =
+                document.getElementById("deliveryDate");
 
-            const notes =
-                document.getElementById("orderNotes").value.trim();
+            const notesInput =
+                document.getElementById("orderNotes");
+
+            const deliveryDate = deliveryDateInput
+                ? deliveryDateInput.value
+                : "";
+
+            const notes = notesInput
+                ? notesInput.value.trim()
+                : "";
 
             if (!deliveryDate) {
-                alert("Please select a requested delivery date.");
+                outletPopup(
+                    "Please select a requested delivery date.",
+                    "warning",
+                    "Delivery Date Required"
+                );
                 return;
             }
 
@@ -320,7 +440,11 @@ if (cakeCatalogue) {
             const selectedDate = new Date(deliveryDate + "T00:00:00");
 
             if (selectedDate < today) {
-                alert("Please select today or a future delivery date.");
+                outletPopup(
+                    "Please select today or a future delivery date.",
+                    "warning",
+                    "Invalid Delivery Date"
+                );
                 return;
             }
 
@@ -348,19 +472,22 @@ if (cakeCatalogue) {
                 summary += "\nNotes: " + notes;
             }
 
-            alert(
+            outletPopup(
                 summary +
-                "\n\nThis is a demonstration. No order has been submitted."
+                "\n\nThis is a demonstration. No order has been submitted.",
+                "info",
+                "FAHRENHEIT Order Review"
             );
         });
     }
 
 
-    // ======================================
-    // SET MINIMUM DELIVERY DATE
-    // ======================================
+    /* ======================================
+       SET MINIMUM DELIVERY DATE
+    ====================================== */
 
-    const deliveryDateInput = document.getElementById("deliveryDate");
+    const deliveryDateInput =
+        document.getElementById("deliveryDate");
 
     if (deliveryDateInput) {
 
@@ -374,12 +501,11 @@ if (cakeCatalogue) {
     }
 
 
-    // ======================================
-    // START ORDER PAGE
-    // ======================================
+    /* ======================================
+       START ORDER PAGE
+    ====================================== */
 
     displayCakes();
     displayCart();
 
 }
-
